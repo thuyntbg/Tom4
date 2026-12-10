@@ -25,7 +25,7 @@ body{touch-action:manipulation}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 /* ===== GAME 9 ===== */
 #game{position:fixed;inset:0;background:#000}
-#stage{position:absolute;inset:0;background:url('images/game9-bg.webp') center/cover no-repeat;overflow:hidden}
+#stage{position:absolute;inset:0;background:url('images/game9-bg-clean.webp') center/cover no-repeat;overflow:hidden}
 #topbar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:10px 12px;z-index:20}
 .iconbtn{width:48px;height:48px;border-radius:50%;border:3px solid #fff;background:#ff7043;color:#fff;font-size:24px;font-weight:900;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.3)}
 .iconbtn.green{background:#43a047}
@@ -35,19 +35,13 @@ body{touch-action:manipulation}
 .dot{width:13px;height:13px;border-radius:50%;background:rgba(255,255,255,.55);border:2px solid #fff}
 .dot.on{background:#ffeb3b}
 #hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(0,0,0,.55);color:#fff;padding:8px 18px;border-radius:24px;font-weight:700;font-size:clamp(14px,3vw,18px);z-index:20;white-space:nowrap}
-#balloonIntro{position:absolute;top:8%;left:0;width:150px;z-index:15;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
-#balloonIntro .num9{font-size:110px;font-weight:900;color:#ff4081;text-shadow:3px 3px 0 #fff;text-align:center;line-height:1}
-#balloonIntro .basket{text-align:center;font-size:44px}
-/* animal */
-.animal{position:absolute;width:clamp(90px,21vw,190px);aspect-ratio:1.15;z-index:10;cursor:pointer;will-change:transform;transition:none}
-.animal svg{width:100%;height:100%;display:block;overflow:visible}
-.animal .leg{transform-origin:top center}
-.animal.walking .legA{animation:stepA .32s infinite alternate ease-in-out}
-.animal.walking .legB{animation:stepB .32s infinite alternate ease-in-out}
-.animal.walking .body{animation:bob .32s infinite alternate ease-in-out}
-@keyframes stepA{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
-@keyframes stepB{from{transform:rotate(22deg)}to{transform:rotate(-22deg)}}
-@keyframes bob{from{transform:translateY(0)}to{transform:translateY(-4px)}}
+#balloonIntro{position:absolute;top:6%;left:0;width:clamp(110px,20vw,170px);z-index:15;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+#balloonIntro img{width:100%;display:block}
+/* animal: sprite cat tu hinh mau, co to bang con trong mau, giu nguyen kich thuoc truoc/sau khi nhay */
+.animal{position:absolute;width:clamp(200px,30vw,340px);z-index:10;cursor:pointer;will-change:transform,left,bottom;transition:none}
+.animal img{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2))}
+.animal.walking img{animation:bob .32s infinite alternate ease-in-out}
+@keyframes bob{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-6px) rotate(2deg)}}
 .animal.waiting{animation:idle 1.4s infinite ease-in-out}
 @keyframes idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 /* fireworks */
@@ -79,7 +73,7 @@ body{touch-action:manipulation}
       <button class="iconbtn green" id="btnSound" aria-label="Bật tắt tiếng">🔊</button>
       <div id="counter">Đếm: <b>0 / 9</b><div id="dots"></div></div>
     </div>
-    <div id="balloonIntro" class="hidden"><div class="num9">9</div><div class="basket">🎈</div></div>
+    <div id="balloonIntro" class="hidden"><img src="images/animals/balloon9.png" alt="Khinh khí cầu số 9"></div>
     <div id="hint">Chạm vào con vật để nó nhảy qua vách núi nhé!</div>
     <div id="rotateTip">📱 Xoay ngang điện thoại<br>để chơi cho đẹp nhé!</div>
     <div id="praise" class="hidden"><div class="card">
@@ -114,21 +108,8 @@ function showToast(t){ var el=document.getElementById('toast'); el.textContent=t
 function beep(f,d){ if(!soundOn) return; try{ var ctx=new (window.AudioContext||window.webkitAudioContext)(); var o=ctx.createOscillator(), g=ctx.createGain(); o.frequency.value=f; o.type='sine'; g.gain.value=.18; o.connect(g); g.connect(ctx.destination); o.start(); g.gain.exponentialRampToValueAtTime(.001, ctx.currentTime+d); o.stop(ctx.currentTime+d);}catch(e){} }
 function speak(t){ if(!soundOn) return; try{ if('speechSynthesis' in window){ var u=new SpeechSynthesisUtterance(t); u.lang='vi-VN'; speechSynthesis.cancel(); speechSynthesis.speak(u);} }catch(e){} }
 document.getElementById('btnSound').onclick = function(){ soundOn=!soundOn; this.textContent = soundOn?'🔊':'🔇'; };
-// ---- animals (SVG, chi tiết giống hình mẫu: lông xoăn, sừng, mặt nâu...) ----
-function animalSVG(kind){
-  var wool = '<circle cx="50" cy="42" r="16" fill="#fff8e1"/><circle cx="36" cy="48" r="13" fill="#fff8e1"/><circle cx="64" cy="48" r="13" fill="#fff8e1"/><circle cx="50" cy="56" r="15" fill="#ffecb3"/>';
-  var legs = '<g class="leg legA" fill="#8d6e63"><rect x="36" y="68" width="7" height="22" rx="3"/><rect x="57" y="68" width="7" height="22" rx="3"/></g><g class="leg legB" fill="#a1887f"><rect x="44" y="68" width="7" height="22" rx="3"/><rect x="65" y="68" width="7" height="22" rx="3"/></g>';
-  var face = function(fill){ return '<circle cx="50" cy="34" r="15" fill="'+fill+'"/><circle cx="44" cy="32" r="2.4" fill="#222"/><circle cx="56" cy="32" r="2.4" fill="#222"/><circle cx="39" cy="39" r="3.4" fill="#f48fb1" opacity=".8"/><circle cx="61" cy="39" r="3.4" fill="#f48fb1" opacity=".8"/><path d="M46 40 Q50 44 54 40" stroke="#5d4037" stroke-width="2" fill="none" stroke-linecap="round"/>'; };
-  if(kind==='cuu') return '<svg viewBox="0 0 100 100"><g class="body">'+wool+'<path d="M28 30 Q18 18 30 14 Q36 26 28 30" fill="#8d6e63"/><path d="M72 30 Q82 18 70 14 Q64 26 72 30" fill="#8d6e63"/><circle cx="26" cy="20" r="7" fill="#8d6e63"/><circle cx="74" cy="20" r="7" fill="#8d6e63"/>'+face('#c49a7c')+'</g>'+legs+'</svg>';
-  if(kind==='kylan') return '<svg viewBox="0 0 100 100"><g class="body"><ellipse cx="50" cy="58" rx="24" ry="18" fill="#fff"/><path d="M62 34 L74 10 L70 36 Z" fill="#ffd54f" stroke="#ffca28"/><path d="M58 32 Q70 44 62 58 Q54 46 58 32" fill="#ce93d8"/><circle cx="50" cy="34" r="14" fill="#fff"/>'+face('#fff')+'<circle cx="50" cy="34" r="14" fill="none"/></g>'+legs.replace(/#8d6e63/g,'#fff').replace(/#a1887f/g,'#eee')+'</svg>';
-  if(kind==='soi') return '<svg viewBox="0 0 100 100"><g class="body"><ellipse cx="50" cy="58" rx="24" ry="18" fill="#90a4ae"/><path d="M38 22 L34 8 L46 18 Z" fill="#78909c"/><path d="M62 22 L66 8 L54 18 Z" fill="#78909c"/>'+face('#90a4ae')+'<rect x="38" y="48" width="24" height="7" rx="3" fill="#fb8c00"/></g>'+legs.replace(/#8d6e63/g,'#78909c').replace(/#a1887f/g,'#90a4ae')+'</svg>';
-  if(kind==='ho') return '<svg viewBox="0 0 100 100"><g class="body"><ellipse cx="50" cy="58" rx="24" ry="18" fill="#fb8c00"/><path d="M40 46 h20 M38 54 h24 M40 62 h20" stroke="#e65100" stroke-width="3"/>'+face('#ffb74d')+'<path d="M38 22 L36 10 L46 18 Z" fill="#fb8c00"/><path d="M62 22 L64 10 L54 18 Z" fill="#fb8c00"/></g>'+legs.replace(/#8d6e63/g,'#fb8c00').replace(/#a1887f/g,'#ffa726')+'</svg>';
-  if(kind==='cao') return '<svg viewBox="0 0 100 100"><g class="body"><ellipse cx="50" cy="58" rx="24" ry="18" fill="#ff7043"/>'+face('#ffccbc')+'</g>'+legs.replace(/#8d6e63/g,'#ff7043').replace(/#a1887f/g,'#ff8a65')+'</svg>';
-  if(kind==='tho') return '<svg viewBox="0 0 100 100"><g class="body"><ellipse cx="46" cy="14" rx="5" ry="16" fill="#fff" stroke="#e0e0e0"/><ellipse cx="58" cy="14" rx="5" ry="16" fill="#fff" stroke="#e0e0e0"/><ellipse cx="50" cy="58" rx="22" ry="17" fill="#fff"/>'+face('#fff')+'</g>'+legs.replace(/#8d6e63/g,'#fff').replace(/#a1887f/g,'#eee')+'</svg>';
-  if(kind==='huou') return '<svg viewBox="0 0 100 100"><g class="body"><path d="M40 22 L34 8 M42 20 L44 6 M60 22 L66 8 M58 20 L56 6" stroke="#8d6e63" stroke-width="3" stroke-linecap="round"/><ellipse cx="50" cy="58" rx="24" ry="18" fill="#a1887f"/>'+face('#d7ccc8')+'</g>'+legs.replace(/#8d6e63/g,'#a1887f').replace(/#a1887f/g,'#bcaaa4')+'</svg>';
-  if(kind==='gautruc') return '<svg viewBox="0 0 100 100"><g class="body"><ellipse cx="50" cy="58" rx="24" ry="18" fill="#fff"/><circle cx="40" cy="30" r="6" fill="#222"/><circle cx="60" cy="30" r="6" fill="#222"/>'+face('#fff')+'</g>'+legs.replace(/#8d6e63/g,'#fff').replace(/#a1887f/g,'#eee')+'</svg>';
-  return '<svg viewBox="0 0 100 100"><g class="body"><circle cx="50" cy="34" r="17" fill="#ff9800"/><ellipse cx="50" cy="58" rx="24" ry="18" fill="#ffb74d"/>'+face('#ffcc80')+'</g>'+legs.replace(/#8d6e63/g,'#ff9800').replace(/#a1887f/g,'#ffb74d')+'</svg>';
-}
+// ---- animals: sprite cat tu hinh mau (cuu/kylan/soi/ho) + ve cung phong cach (cao/tho/huou/gautruc/sutu) ----
+function animalImg(kind){ return '<img src="images/animals/' + kind + '.png" alt="">'; }
 var ANIMALS = [
   {k:'cuu', name:'cừu'}, {k:'kylan', name:'kỳ lân'}, {k:'soi', name:'sói'},
   {k:'ho', name:'hổ'}, {k:'cao', name:'cáo'}, {k:'tho', name:'thỏ'},
@@ -172,14 +153,14 @@ function nextAnimal(idx){
   if(idx>=9){ document.getElementById('hint').textContent='Giỏi quá! Bé đã đếm đến 9 rồi!'; fireworks(); speak('Giỏi quá! Bé đã đếm đến 9 rồi!'); setTimeout(function(){ document.getElementById('praise').classList.remove('hidden'); }, 900); return; }
   var a=ANIMALS[idx];
   var el=document.createElement('div');
-  el.className='animal walking'; el.innerHTML=animalSVG(a.k);
-  el.style.top='58%'; el.style.left='-24%';
+  el.className='animal walking'; el.innerHTML=animalImg(a.k);
+  el.style.bottom='22%'; el.style.left='-32%';
   stage.appendChild(el); current=el; busy=false;
   document.getElementById('hint').textContent='Chạm vào con '+a.name+' để nó nhảy qua nhé! ('+(idx+1)+'/9)';
-  // đi bộ ra mép vách trái
-  var x=-24, target=16;
+  // đi bộ ra mép vách trái (giữ nguyên kích thước)
+  var x=-32, target=12;
   var step=function(){
-    x+=0.9; el.style.left=x+'%';
+    x+=0.7; el.style.left=x+'%';
     if(x<target){ requestAnimationFrame(step); }
     else { el.classList.remove('walking'); el.classList.add('waiting'); }
   };
@@ -188,23 +169,23 @@ function nextAnimal(idx){
     if(busy||!el.classList.contains('waiting')) return;
     busy=true; el.classList.remove('waiting');
     beep(520,.18); speak(String(idx+1));
-    // nhảy vòng cung
-    var t0=null, dur=750, x0=16, x1=68, y0=58, peak=18;
+    // nhảy vòng cung (giữ nguyên kích thước)
+    var t0=null, dur=800, x0=12, x1=62, b0=22, peak=30;
     function jump(ts){
       if(!t0) t0=ts; var p=Math.min(1,(ts-t0)/dur);
-      var x=x0+(x1-x0)*p, y=y0 - Math.sin(p*Math.PI)*peak;
-      el.style.left=x+'%'; el.style.top=y+'%';
+      var x=x0+(x1-x0)*p, b=b0 + Math.sin(p*Math.PI)*peak;
+      el.style.left=x+'%'; el.style.bottom=b+'%';
       el.style.transform='rotate('+Math.sin(p*Math.PI)*8+'deg)';
       if(p<1) requestAnimationFrame(jump);
       else {
-        el.style.transform=''; el.style.top='58%';
+        el.style.transform=''; el.style.bottom='22%';
         count++; updateCounter(); beep(880,.2);
         // đi bộ vào trong, biến mất
         el.classList.add('walking');
-        var xx=68;
+        var xx=62;
         var walk=function(){
-          xx+=0.9; el.style.left=xx+'%'; el.style.opacity=String(Math.max(0,1-(xx-78)/12));
-          if(xx<92) requestAnimationFrame(walk);
+          xx+=0.7; el.style.left=xx+'%'; el.style.opacity=String(Math.max(0,1-(xx-78)/12));
+          if(xx<94) requestAnimationFrame(walk);
           else { el.remove(); current=null; busy=false; nextAnimal(idx+1); }
         };
         requestAnimationFrame(walk);
