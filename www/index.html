@@ -10,13 +10,13 @@ html,body{height:100%;overflow:hidden;font-family:'Baloo 2',system-ui,-apple-sys
 body{touch-action:manipulation}
 .hidden{display:none!important}
 /* ===== HOME ===== */
-#home{height:100%;display:flex;flex-direction:column;background:linear-gradient(#7ec8f7,#bfe9ff 55%,#a8e6a1);overflow-y:auto;padding:10px 14px 18px}
-#home h1{font-size:clamp(30px,7vw,52px);text-align:center;color:#1565c0;text-shadow:2px 2px 0 #fff,4px 4px 0 rgba(0,0,0,.08);letter-spacing:1px}
-#home .sub{text-align:center;color:#2e7d32;font-weight:700;margin:2px 0 8px;font-size:clamp(15px,3.5vw,20px)}
-#home .banner{width:100%;max-width:760px;margin:0 auto;border-radius:18px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.2);border:4px solid #fff}
-#home .banner img{width:100%;display:block}
-#grid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;max-width:760px;width:100%;margin:14px auto 0}
-.num{aspect-ratio:1.35;border:none;border-radius:16px;font-size:clamp(26px,6vw,40px);font-weight:900;color:#fff;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.18),0 6px 14px rgba(0,0,0,.15);transition:transform .12s}
+#home{height:100%;display:flex;flex-direction:column;background:linear-gradient(#7ec8f7,#bfe9ff 55%,#a8e6a1);overflow-y:auto;padding:8px 14px 12px}
+#home h1{font-size:clamp(24px,4.5vw,34px);text-align:center;color:#1565c0;text-shadow:2px 2px 0 #fff,4px 4px 0 rgba(0,0,0,.08);letter-spacing:1px}
+#home .sub{text-align:center;color:#2e7d32;font-weight:700;margin:2px 0 6px;font-size:clamp(13px,2.5vw,16px)}
+#home .banner{width:100%;max-width:480px;margin:0 auto;border-radius:18px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.2);border:4px solid #fff}
+#home .banner img{width:100%;height:24vh;object-fit:cover;object-position:center;display:block}
+#grid{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;max-width:860px;width:100%;margin:10px auto 0}
+.num{aspect-ratio:1.55;border:none;border-radius:13px;font-size:clamp(20px,3.2vw,27px);font-weight:900;color:#fff;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.18),0 6px 14px rgba(0,0,0,.15);transition:transform .12s}
 .num:active{transform:scale(.93)}
 .num.locked{opacity:.55;filter:saturate(.6)}
 .num.playable{outline:4px solid #fff;animation:pulse 1.6s infinite}
@@ -34,11 +34,10 @@ body{touch-action:manipulation}
 #dots{display:flex;gap:6px;justify-content:center;padding:2px}
 .dot{width:13px;height:13px;border-radius:50%;background:rgba(255,255,255,.55);border:2px solid #fff}
 .dot.on{background:#ffeb3b}
-#hint{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:rgba(0,0,0,.55);color:#fff;padding:8px 18px;border-radius:24px;font-weight:700;font-size:clamp(14px,3vw,18px);z-index:20;white-space:nowrap}
 #balloonIntro{position:absolute;top:6%;left:0;width:clamp(110px,20vw,170px);z-index:15;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
 #balloonIntro img{width:100%;display:block}
 /* animal: sprite cat tu hinh mau, co to bang con trong mau, giu nguyen kich thuoc truoc/sau khi nhay */
-.animal{position:absolute;width:clamp(200px,30vw,340px);z-index:10;cursor:pointer;will-change:transform,left,bottom;transition:none}
+.animal{position:absolute;width:clamp(150px,22vw,250px);z-index:10;cursor:pointer;will-change:transform,left,bottom;transition:none}
 .animal img{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2))}
 .animal.walking img{animation:bob .32s infinite alternate ease-in-out}
 @keyframes bob{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-6px) rotate(2deg)}}
@@ -74,7 +73,6 @@ body{touch-action:manipulation}
       <div id="counter">Đếm: <b>0 / 9</b><div id="dots"></div></div>
     </div>
     <div id="balloonIntro" class="hidden"><img src="images/animals/balloon9.png" alt="Khinh khí cầu số 9"></div>
-    <div id="hint">Chạm vào con vật để nó nhảy qua vách núi nhé!</div>
     <div id="rotateTip">📱 Xoay ngang điện thoại<br>để chơi cho đẹp nhé!</div>
     <div id="praise" class="hidden"><div class="card">
       <h2>🎉 Giỏi quá! 🎉</h2>
@@ -139,26 +137,24 @@ function startGame9(){
   document.getElementById('game').classList.remove('hidden');
   document.getElementById('praise').classList.add('hidden');
   count=0; updateCounter(); busy=false; started=true;
-  document.getElementById('hint').textContent='Chờ khinh khí cầu số 9 bay qua nhé!';
   var bal=document.getElementById('balloonIntro');
   bal.classList.remove('hidden');
   bal.style.transition='none'; bal.style.left='-180px';
   requestAnimationFrame(function(){
-    bal.style.transition='left 2.6s linear'; bal.style.left='calc(100% + 20px)';
+    bal.style.transition='left 5.5s linear'; bal.style.left='calc(100% + 20px)';
     speak('Số chín');
-    setTimeout(function(){ bal.classList.add('hidden'); nextAnimal(0); }, 2700);
+    setTimeout(function(){ bal.classList.add('hidden'); nextAnimal(0); }, 5600);
   });
 }
 function nextAnimal(idx){
-  if(idx>=9){ document.getElementById('hint').textContent='Giỏi quá! Bé đã đếm đến 9 rồi!'; fireworks(); speak('Giỏi quá! Bé đã đếm đến 9 rồi!'); setTimeout(function(){ document.getElementById('praise').classList.remove('hidden'); }, 900); return; }
+  if(idx>=9){ fireworks(); speak('Giỏi quá! Bé đã đếm đến 9 rồi!'); setTimeout(function(){ document.getElementById('praise').classList.remove('hidden'); }, 900); return; }
   var a=ANIMALS[idx];
   var el=document.createElement('div');
   el.className='animal walking'; el.innerHTML=animalImg(a.k);
   el.style.bottom='22%'; el.style.left='-32%';
   stage.appendChild(el); current=el; busy=false;
-  document.getElementById('hint').textContent='Chạm vào con '+a.name+' để nó nhảy qua nhé! ('+(idx+1)+'/9)';
   // đi bộ ra mép vách trái (giữ nguyên kích thước)
-  var x=-32, target=12;
+  var x=-32, target=16;
   var step=function(){
     x+=0.7; el.style.left=x+'%';
     if(x<target){ requestAnimationFrame(step); }
@@ -170,7 +166,7 @@ function nextAnimal(idx){
     busy=true; el.classList.remove('waiting');
     beep(520,.18); speak(String(idx+1));
     // nhảy vòng cung (giữ nguyên kích thước)
-    var t0=null, dur=800, x0=12, x1=62, b0=22, peak=30;
+    var t0=null, dur=800, x0=16, x1=62, b0=22, peak=18;
     function jump(ts){
       if(!t0) t0=ts; var p=Math.min(1,(ts-t0)/dur);
       var x=x0+(x1-x0)*p, b=b0 + Math.sin(p*Math.PI)*peak;
