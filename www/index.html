@@ -34,13 +34,19 @@ body{touch-action:manipulation}
 #dots{display:flex;gap:6px;justify-content:center;padding:2px}
 .dot{width:13px;height:13px;border-radius:50%;background:rgba(255,255,255,.55);border:2px solid #fff}
 .dot.on{background:#ffeb3b}
-#balloonIntro{position:absolute;top:6%;left:0;width:clamp(110px,20vw,170px);z-index:15;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+#balloonIntro{position:absolute;top:18%;left:0;width:clamp(100px,13vw,140px);z-index:15;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
 #balloonIntro img{width:100%;display:block}
 /* animal: sprite cat tu hinh mau, co to bang con trong mau, giu nguyen kich thuoc truoc/sau khi nhay */
-.animal{position:absolute;width:clamp(150px,22vw,250px);z-index:10;cursor:pointer;will-change:transform,left,bottom;transition:none}
-.animal img{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2))}
-.animal.walking img{animation:bob .32s infinite alternate ease-in-out}
-@keyframes bob{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-6px) rotate(2deg)}}
+.animal{position:absolute;width:clamp(150px,22vw,250px);z-index:10;cursor:pointer;will-change:transform,left,bottom;transition:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2))}
+.animal img{width:100%;height:auto;display:block}
+.animal .a-body{position:relative}
+.animal .a-body img{clip-path:inset(0 0 26% 0)}
+.animal .a-legs{position:absolute;inset:0}
+.animal .a-legs img{clip-path:inset(74% 0 0 0)}
+.animal.walking .a-body{animation:bob .3s infinite alternate ease-in-out}
+.animal.walking .a-legs{animation:step .3s infinite alternate ease-in-out}
+@keyframes bob{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-7px) rotate(3deg)}}
+@keyframes step{from{transform:translateX(-4px)}to{transform:translateX(4px)}}
 .animal.waiting{animation:idle 1.4s infinite ease-in-out}
 @keyframes idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 /* fireworks */
@@ -107,7 +113,7 @@ function beep(f,d){ if(!soundOn) return; try{ var ctx=new (window.AudioContext||
 function speak(t){ if(!soundOn) return; try{ if('speechSynthesis' in window){ var u=new SpeechSynthesisUtterance(t); u.lang='vi-VN'; speechSynthesis.cancel(); speechSynthesis.speak(u);} }catch(e){} }
 document.getElementById('btnSound').onclick = function(){ soundOn=!soundOn; this.textContent = soundOn?'🔊':'🔇'; };
 // ---- animals: sprite cat tu hinh mau (cuu/kylan/soi/ho) + ve cung phong cach (cao/tho/huou/gautruc/sutu) ----
-function animalImg(kind){ return '<img src="images/animals/' + kind + '.png" alt="">'; }
+function animalImg(kind){ return '<div class="a-body"><img src="images/animals/' + kind + '.png" alt=""></div><div class="a-legs"><img src="images/animals/' + kind + '.png" alt=""></div>'; }
 var ANIMALS = [
   {k:'cuu', name:'cừu'}, {k:'kylan', name:'kỳ lân'}, {k:'soi', name:'sói'},
   {k:'ho', name:'hổ'}, {k:'cao', name:'cáo'}, {k:'tho', name:'thỏ'},
@@ -141,9 +147,9 @@ function startGame9(){
   bal.classList.remove('hidden');
   bal.style.transition='none'; bal.style.left='-180px';
   requestAnimationFrame(function(){
-    bal.style.transition='left 5.5s linear'; bal.style.left='calc(100% + 20px)';
+    bal.style.transition='left 5s linear'; bal.style.left='calc(100% + 20px)';
     speak('Số chín');
-    setTimeout(function(){ bal.classList.add('hidden'); nextAnimal(0); }, 5600);
+    setTimeout(function(){ bal.classList.add('hidden'); nextAnimal(0); }, 5100);
   });
 }
 function nextAnimal(idx){
