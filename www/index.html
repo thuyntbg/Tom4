@@ -43,7 +43,7 @@ body{touch-action:manipulation}
 .dot{width:13px;height:13px;border-radius:50%;background:rgba(255,255,255,.55);border:2px solid #fff}
 .dot.on{background:#ffeb3b}
 /* intro bay ngang: khinh khi cau / rong / may bay giay / chim bo cau */
-#flyer{position:absolute;left:0;z-index:15;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+#flyer{position:absolute;left:0;z-index:15;pointer-events:none;will-change:left,opacity}
 #flyer img{width:100%;display:block;animation:flybob .5s infinite alternate ease-in-out}
 @keyframes flybob{from{transform:translateY(-4px) rotate(-1.5deg)}to{transform:translateY(5px) rotate(1.5deg)}}
 #flyer .badge{position:absolute;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;background:#e91e63;border:3px solid #fff;border-radius:50%;box-shadow:0 3px 8px rgba(0,0,0,.3)}
@@ -91,35 +91,35 @@ body{touch-action:manipulation}
 .perch{position:absolute;left:8%;width:84%;bottom:52%;height:14px;background:#8d6e63;border-radius:8px;box-shadow:0 3px 6px rgba(0,0,0,.25);z-index:1}
 /* animal tro 9 */
 .animal{position:absolute;width:clamp(150px,22vw,250px);z-index:10;cursor:pointer;will-change:transform,left,bottom;transition:none}
-.animal img{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2))}
+.animal img{width:100%;height:auto;display:block;}
 .animal.walking img{animation:bob .32s infinite alternate ease-in-out}
 @keyframes bob{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-7px) rotate(3deg)}}
 .animal.waiting{animation:idle 1.4s infinite ease-in-out}
 @keyframes idle{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.03)}}
 /* tro 1: trung rong */
 .egg{position:absolute;left:50%;bottom:20%;width:clamp(160px,20vw,260px);transform:translateX(-50%);z-index:10;cursor:pointer}
-.egg img{width:100%;display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+.egg img{width:100%;display:block;}
 .egg.shake img{animation:shake .45s ease-in-out 2}
 @keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
 .dragon{position:absolute;left:50%;bottom:20%;width:clamp(150px,19vw,250px);transform:translateX(-50%);z-index:10}
-.dragon img{width:100%;display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+.dragon img{width:100%;display:block;}
 .dragon.pop img{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
 @keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
 /* tro 2: khi tuoi hoa */
 .monkey{position:absolute;left:50%;top:8%;width:clamp(150px,19vw,250px);transform:translateX(-50%);z-index:10;transition:transform .5s}
-.monkey img{width:100%;display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+.monkey img{width:100%;display:block;}
 .monkey.bob img{animation:idle 1.6s infinite ease-in-out}
 .monkey.tiltL{transform:translateX(-50%) rotate(-9deg)}
 .monkey.tiltR{transform:translateX(-50%) rotate(9deg)}
 .flower{position:absolute;bottom:8%;width:clamp(100px,13vw,180px);z-index:10;cursor:pointer;transform-origin:50% 100%}
-.flower img{width:100%;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2))}
+.flower img{width:100%;display:block;}
 .flower.bud img{transform:scale(.55)}
 .flower.bloom img{animation:bloom .7s cubic-bezier(.2,1.5,.4,1)}
 @keyframes bloom{0%{transform:scale(.55)}60%{transform:scale(1.18) rotate(-4deg)}100%{transform:scale(1) rotate(0)}}
 .drop{position:absolute;width:10px;height:14px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#29b6f6;z-index:12;pointer-events:none;box-shadow:0 0 4px rgba(41,182,246,.7)}
 /* cay trong tro 2: giu de tuoi, cay lon dan qua cac nac */
 .plant{position:absolute;bottom:8%;width:clamp(100px,13vw,180px);height:clamp(170px,22vw,300px);z-index:10;cursor:pointer;touch-action:none}
-.plant img{position:absolute;left:0;bottom:0;width:100%;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2))}
+.plant img{position:absolute;left:0;bottom:0;width:100%;display:block;}
 .plant .stem{transform-origin:50% 100%;transition:transform .15s ease-out}
 .plant .bloom{display:none;left:20%;top:0;bottom:auto;width:60%}
 .plant .bloom.go{animation:bloom .7s cubic-bezier(.2,1.5,.4,1)}
@@ -133,13 +133,15 @@ body{touch-action:manipulation}
 .bloomring{position:absolute;border:5px solid rgba(255,213,79,.95);border-radius:50%;z-index:12;pointer-events:none;transform:translate(-50%,-50%)}
 /* tro 4-8: nhan vat + vat cham de dem */
 .actor{position:absolute;z-index:10}
-.actor img{width:100%;display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+.actor{will-change:transform}
+.actor img{width:100%;display:block;}
 .actor.bob img{animation:idle 1.8s infinite ease-in-out}
 .actor.munch img{animation:munch .95s ease-in-out}
 @keyframes munch{0%,100%{transform:scale(1)}15%{transform:scale(1.1,.93)}30%{transform:scale(1.04,1.07)}45%{transform:scale(1.1,.93)}60%{transform:scale(1.04,1.07)}78%{transform:scale(1.08,.96)}}
 .heart{position:absolute;z-index:15;pointer-events:none;font-size:34px;transform:translate(-50%,-50%)}
 .item{position:absolute;z-index:11;cursor:pointer;touch-action:none}
-.item img{width:100%;display:block;filter:drop-shadow(0 5px 8px rgba(0,0,0,.22));pointer-events:none}
+.item{will-change:transform}
+.item img{width:100%;display:block;pointer-events:none}
 .item.wiggle img{animation:wiggle 1.6s ease-in-out infinite}
 @keyframes wiggle{0%,100%{transform:rotate(-3deg) translateY(0)}50%{transform:rotate(3deg) translateY(-5px)}}
 .item.floaty img{animation:floaty 2.4s ease-in-out infinite}
@@ -158,7 +160,7 @@ body{touch-action:manipulation}
 .bubble.pop{animation:bubblepop .45s cubic-bezier(.2,1.6,.4,1)}
 @keyframes bubblepop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
 /* tro 3: keo cho vao chuong theo co */
-.dog{position:absolute;z-index:10;cursor:grab;touch-action:none;will-change:left,top;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2))}
+.dog{position:absolute;z-index:10;cursor:grab;touch-action:none;will-change:left,top;}
 .dog img{width:100%;display:block}
 .dog.dragging{cursor:grabbing;z-index:14;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
 .dog.eating img{animation:eat .5s infinite alternate ease-in-out}
@@ -166,7 +168,7 @@ body{touch-action:manipulation}
 .dog.wrong img{animation:wrongshake .4s ease-in-out 2}
 @keyframes wrongshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
 /* tro 3 nac 2: keo bat an ve chuong */
-.bowl{position:absolute;z-index:10;cursor:grab;touch-action:none;will-change:left,top;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2))}
+.bowl{position:absolute;z-index:10;cursor:grab;touch-action:none;will-change:left,top;}
 .bowl img{width:100%;display:block}
 .bowl.dragging{cursor:grabbing;z-index:14;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
 .bowl.wrong img{animation:wrongshake .4s ease-in-out 2}
@@ -562,7 +564,7 @@ function fireworkBurst(cx, cy, n, ring){
     var sz = 6+Math.random()*7;
     f.style.width=sz+'px'; f.style.height=sz+'px';
     f.style.background=col;
-    f.style.boxShadow='0 0 '+(sz*1.7)+'px '+col;
+    f.style.boxShadow='0 0 '+(sz*0.8)+'px '+col;
     f.style.left=cx+'px'; f.style.top=cy+'px';
     stage.appendChild(f);
     var a = ring ? (i/n)*Math.PI*2 : Math.random()*Math.PI*2;
@@ -1080,7 +1082,7 @@ function setupGame5(){
   var pos=[[5,38],[24,48],[43,52],[62,48],[81,38]];
   pos.forEach(function(p,i){
     var b=addItem('game5-balloon.webp', p[0], p[1], 26, 'floaty', i*0.35);
-    b.querySelector('img').style.filter='hue-rotate('+hues[i]+'deg) drop-shadow(0 5px 8px rgba(0,0,0,.22))';
+    b.querySelector('img').style.filter='hue-rotate('+hues[i]+'deg)';
     b.onclick=function(){
       if (b.dataset.done) return;
       b.dataset.done='1';
