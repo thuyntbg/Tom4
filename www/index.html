@@ -71,6 +71,13 @@ body{touch-action:manipulation}
 .flower.bloom img{animation:bloom .7s cubic-bezier(.2,1.5,.4,1)}
 @keyframes bloom{0%{transform:scale(.55)}60%{transform:scale(1.18) rotate(-4deg)}100%{transform:scale(1) rotate(0)}}
 .drop{position:absolute;width:10px;height:14px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#29b6f6;z-index:12;pointer-events:none;box-shadow:0 0 4px rgba(41,182,246,.7)}
+/* cay trong tro 2: giu de tuoi, cay lon dan qua cac nac */
+.plant{position:absolute;bottom:8%;width:clamp(100px,13vw,180px);height:clamp(170px,22vw,300px);z-index:10;cursor:pointer;touch-action:none}
+.plant img{position:absolute;left:0;bottom:0;width:100%;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2))}
+.plant .stem{transform-origin:50% 100%}
+.plant .bloom{display:none}
+.plant .bloom.go{animation:bloom .7s cubic-bezier(.2,1.5,.4,1)}
+.plant.watering{filter:brightness(1.08)}
 /* tro 3: keo cho vao chuong theo co */
 .dog{position:absolute;z-index:10;cursor:grab;touch-action:none;will-change:left,top;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2))}
 .dog img{width:100%;display:block}
@@ -79,6 +86,12 @@ body{touch-action:manipulation}
 @keyframes eat{from{transform:translateY(0)}to{transform:translateY(-6px)}}
 .dog.wrong img{animation:wrongshake .4s ease-in-out 2}
 @keyframes wrongshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
+/* tro 3 nac 2: keo bat an ve chuong */
+.bowl{position:absolute;z-index:10;cursor:grab;touch-action:none;will-change:left,top;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2))}
+.bowl img{width:100%;display:block}
+.bowl.dragging{cursor:grabbing;z-index:14;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+.bowl.wrong img{animation:wrongshake .4s ease-in-out 2}
+.bowl.pop img{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
 /* fireworks */
 .fw{position:absolute;width:8px;height:8px;border-radius:50%;z-index:30;pointer-events:none}
 /* praise */
@@ -113,8 +126,9 @@ body{touch-action:manipulation}
     <div id="praise" class="hidden"><div class="card">
       <h2>🎉 Giỏi quá! 🎉</h2>
       <p id="praiseText">Bé đã đếm đến 9 rồi!</p>
-      <button class="bigbtn green" id="btnAgain">Chơi lại ▶</button>
-      <button class="bigbtn blue" id="btnHome2">Về trang chính 🏠</button>
+      <button class="bigbtn green" id="btnAgain">🔁 Chơi lại</button>
+      <button class="bigbtn blue" id="btnHome2">🏠 Về trang chính</button>
+      <button class="bigbtn orange" id="btnNext">Bài tiếp theo ▶</button>
     </div></div>
   </div>
 </div>
@@ -153,6 +167,7 @@ function goHome(){ document.getElementById('game').classList.add('hidden'); docu
 document.getElementById('btnHome').onclick = goHome;
 document.getElementById('btnHome2').onclick = goHome;
 document.getElementById('btnAgain').onclick = function(){ document.getElementById('praise').classList.add('hidden'); startGame(currentGame); };
+document.getElementById('btnNext').onclick = function(){ document.getElementById('praise').classList.add('hidden'); startGame(NEXT[currentGame]); };
 function fireworks(){
   var cols=['#ff5252','#ffd740','#69f0ae','#40c4ff','#ff4081','#ffff00'];
   for(var i=0;i<60;i++){
@@ -165,11 +180,18 @@ function fireworks(){
   }
   beep(880,.25); setTimeout(function(){beep(1174,.3)},180);
 }
+function playMelody(){
+  if(!soundOn) return;
+  var notes=[523,659,784,1047,784,1047,1319];
+  notes.forEach(function(f,i){ setTimeout(function(){ beep(f,.28); }, i*170); });
+}
 function showPraise(){
   document.getElementById('praiseText').textContent = 'Bé đã đếm đến ' + target + ' rồi!';
+  playMelody();
   speak('Giỏi quá! Bé đã đếm đến ' + target + ' rồi!');
   setTimeout(function(){ document.getElementById('praise').classList.remove('hidden'); }, 900);
 }
+var NEXT = {1:2, 2:3, 3:9, 9:1};
 // ---- intro bay ngang chung: khinh khi cau / rong / may bay giay / chim bo cau ----
 function flyIntro(img, num, kind, dur, cb){
   var fl = document.getElementById('flyer');
@@ -222,7 +244,9 @@ function setupGame1(){
     }, 950);
   };
 }
-// ================= TRO 2: khi tuoi hoa =================
+// ================= TRO 2: giu de tuoi hoa, cay lon dan =================
+// giu tay vao cay de tuoi: cay nho -> lon dan -> ra la -> ra nu -> hoa to
+// giu du 2.4 giay thi hoa no xong; nha tay thi cay dung yen, giu tiep thi lon tiep
 function setupGame2(){
   var mk = document.createElement('div');
   mk.className = 'monkey gel bob'; mk.innerHTML = '<img src="images/game2-monkey.webp" alt="Khỉ con">';
@@ -231,71 +255,129 @@ function setupGame2(){
     {img:'images/game2-flower1.webp', left:'30%'},
     {img:'images/game2-flower2.webp', left:'69%'}
   ];
-  flowers.forEach(function(f, idx){
+  flowers.forEach(function(f){
     var el = document.createElement('div');
-    el.className = 'flower gel bud'; el.style.left = f.left;
-    el.innerHTML = '<img src="' + f.img + '" alt="Bông hoa">';
+    el.className = 'plant gel'; el.style.left = f.left;
+    el.innerHTML = '<img class="stem" src="images/game2-stem.webp" alt="Cây non"><img class="bloom" src="' + f.img + '" alt="Bông hoa">';
     stage.appendChild(el);
-    el.onclick = function(){
-      if (busy || el.classList.contains('bloom')) return;
-      busy = true;
+    var stem = el.querySelector('.stem'), bl = el.querySelector('.bloom');
+    var held = 0, holding = false, done = false, growTimer = null, dropTimer = null;
+    function stageOf(t){ return t < 0.6 ? 0 : t < 1.3 ? 1 : t < 2.0 ? 2 : 3; }
+    function render(){
+      var s = stageOf(held);
+      if (s >= 3){ stem.style.display='none'; bl.style.display='block'; }
+      else {
+        stem.style.display='block'; bl.style.display='none';
+        stem.style.transform = 'scale(' + (s === 0 ? 0.35 : s === 1 ? 0.6 : 0.85) + ')';
+      }
+    }
+    render();
+    function spawnDrop(){
       var r = stage.getBoundingClientRect();
       var fr = el.getBoundingClientRect();
       var fx = fr.left - r.left + fr.width/2, fy = fr.top - r.top;
       var mx = r.width/2, my = r.height*0.30;
-      mk.classList.add(fx < mx ? 'tiltL' : 'tiltR');
-      // giot nuoc roi tu binh tuoi xuong hoa
-      for (var i=0;i<6;i++){
-        (function(i){
-          var d = document.createElement('div'); d.className='drop gel';
-          d.style.left = (mx + (Math.random()*30-15)) + 'px'; d.style.top = my + 'px';
-          stage.appendChild(d);
-          d.animate([
-            {transform:'translate(0,0)', opacity:1},
-            {transform:'translate(' + (fx-mx) + 'px,' + (fy-my) + 'px)', opacity:.9}
-          ], {duration:550 + i*70, easing:'ease-in'}).onfinish = function(){ d.remove(); };
-        })(i);
-      }
-      setTimeout(function(){
-        mk.classList.remove('tiltL'); mk.classList.remove('tiltR');
-        el.classList.remove('bud'); el.classList.add('bloom');
-        count++; updateCounter(); beep(880,.2); speak(VI[count-1]);
-        busy = false;
-        if (count >= 2){ setTimeout(fireworks, 700); setTimeout(showPraise, 1500); }
-      }, 900);
-    };
+      var d = document.createElement('div'); d.className='drop gel';
+      d.style.left = (mx + (Math.random()*30-15)) + 'px'; d.style.top = my + 'px';
+      stage.appendChild(d);
+      d.animate([
+        {transform:'translate(0,0)', opacity:1},
+        {transform:'translate(' + (fx-mx) + 'px,' + (fy-my) + 'px)', opacity:.9}
+      ], {duration:500, easing:'ease-in'}).onfinish = function(){ d.remove(); };
+    }
+    function startWater(e){
+      if (done || holding || busy) return;
+      e.preventDefault();
+      holding = true; busy = true;
+      el.classList.add('watering');
+      var r = stage.getBoundingClientRect();
+      var fr = el.getBoundingClientRect();
+      mk.classList.add((fr.left - r.left + fr.width/2) < r.width/2 ? 'tiltL' : 'tiltR');
+      spawnDrop();
+      dropTimer = setInterval(spawnDrop, 180);
+      growTimer = setInterval(function(){
+        held += 0.1;
+        render();
+        if (held >= 2.4){
+          stopWater();
+          done = true; busy = false;
+          bl.classList.add('go');
+          count++; updateCounter(); beep(880,.2); speak(VI[count-1]);
+          mk.classList.remove('tiltL'); mk.classList.remove('tiltR');
+          if (count >= 2){ setTimeout(fireworks, 700); setTimeout(showPraise, 1500); }
+        }
+      }, 100);
+    }
+    function stopWater(){
+      if (!holding) return;
+      holding = false; busy = false;
+      el.classList.remove('watering');
+      mk.classList.remove('tiltL'); mk.classList.remove('tiltR');
+      clearInterval(growTimer); clearInterval(dropTimer);
+    }
+    el.addEventListener('pointerdown', startWater);
+    el.addEventListener('pointerup', stopWater);
+    el.addEventListener('pointercancel', stopWater);
+    el.addEventListener('pointerleave', stopWater);
   });
 }
-// ================= TRO 3: keo cho vao chuong theo co =================
+// ================= TRO 3: 2 nac - keo cho ve chuong, roi keo bat an ve chuong =================
+// kich thuoc lech to - nho ro rang de be de phan biet: cho to 24vw / vua 17vw / be 10vw;
+// bat to 15vw / vua 10.5vw / be 7vw. Dem so cho duoc an (bat dat dung chuong) len 1, 2, 3.
 var HOUSES = [
-  {size:'big',    x:14.6, y:61,   bottom:26, w:22, dog:'game3-dog1', name:'chó to'},
-  {size:'medium', x:48.8, y:64,   bottom:25, w:16, dog:'game3-dog2', name:'chó vừa'},
-  {size:'small',  x:78.1, y:62.5, bottom:26, w:12, dog:'game3-dog3', name:'chó bé'}
+  {x:14.6, y:61,   bottom:26, dw:24, bw:15,   dog:'game3-dog1', bowl:'game3-bowl1', name:'chó to'},
+  {x:48.8, y:64,   bottom:25, dw:17, bw:10.5, dog:'game3-dog2', bowl:'game3-bowl2', name:'chó vừa'},
+  {x:78.1, y:62.5, bottom:26, dw:10, bw:7,    dog:'game3-dog3', bowl:'game3-bowl3', name:'chó bé'}
 ];
 var START_SLOTS = [12, 44, 76]; // vi tri bat dau duoi san (tam %)
+var placedDogs = {}; // houseIdx -> dog element
+function shuffle(arr){ var a = arr.slice(); for (var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; } return a; }
+function spawnPiece(img, widthVw, slotLeft, houseIdx, kind){
+  var el = document.createElement('div');
+  el.className = kind + ' gel';
+  el.style.width = widthVw + 'vw';
+  el.style.left = (slotLeft - widthVw/2) + '%';
+  el.style.bottom = '3%';
+  el.innerHTML = '<img src="images/' + img + '.webp" alt="">';
+  el.dataset.house = houseIdx;
+  el.dataset.startLeft = el.style.left;
+  el.dataset.startBottom = el.style.bottom;
+  stage.appendChild(el);
+  return el;
+}
 function setupGame3(){
-  // xao thu tu cho de be phai nhin co ma ghep
-  var order = [0,1,2];
-  for (var i=order.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=order[i]; order[i]=order[j]; order[j]=t; }
+  placedDogs = {};
+  // nac 1: keo cho ve chuong tuong ung
+  var order = shuffle([0,1,2]);
   HOUSES.forEach(function(h, k){
     var idx = order[k];
-    var el = document.createElement('div');
-    el.className = 'dog gel';
-    el.style.width = HOUSES[idx].w + 'vw';
-    el.style.left = (START_SLOTS[k] - HOUSES[idx].w/2) + '%';
-    el.style.bottom = '3%';
-    el.innerHTML = '<img src="images/' + HOUSES[idx].dog + '.webp" alt="' + HOUSES[idx].name + '">';
-    el.dataset.house = idx;
-    el.dataset.startLeft = el.style.left;
-    el.dataset.startBottom = el.style.bottom;
-    stage.appendChild(el);
-    makeDraggable(el);
+    var el = spawnPiece(HOUSES[idx].dog, HOUSES[idx].dw, START_SLOTS[k], idx, 'dog');
+    makeDraggable(el, idx, {bottom: HOUSES[idx].bottom, width: HOUSES[idx].dw}, function(){
+      placedDogs[idx] = el;
+      beep(660,.15);
+      if (Object.keys(placedDogs).length >= 3) spawnBowls();
+    });
   });
 }
-function makeDraggable(el){
+function spawnBowls(){
+  // nac 2: keo bat an ve chuong tuong ung (bat xuat hien duoi san, xao vi tri)
+  var order = shuffle([0,1,2]);
+  HOUSES.forEach(function(h, k){
+    var idx = order[k];
+    var el = spawnPiece(HOUSES[idx].bowl, HOUSES[idx].bw, START_SLOTS[k], idx, 'bowl');
+    el.classList.add('pop');
+    makeDraggable(el, idx, {bottom: HOUSES[idx].bottom - 8, width: HOUSES[idx].bw}, function(){
+      var dogEl = placedDogs[idx];
+      if (dogEl) dogEl.classList.add('eating');
+      count++; updateCounter(); beep(880,.2); speak(VI[count-1]);
+      if (count >= 3){ setTimeout(fireworks, 800); setTimeout(showPraise, 1600); }
+    });
+  });
+}
+function makeDraggable(el, houseIdx, snap, onCorrect){
   var sx=0, sy=0, ox=0, oy=0, dragging=false, placed=false;
   el.addEventListener('pointerdown', function(e){
-    if (placed || busy) return;
+    if (placed) return;
     dragging = true; el.classList.add('dragging');
     var r = stage.getBoundingClientRect(), er = el.getBoundingClientRect();
     sx = e.clientX; sy = e.clientY;
@@ -319,7 +401,7 @@ function makeDraggable(el){
     var r = stage.getBoundingClientRect();
     var er = el.getBoundingClientRect();
     var cx = er.left - r.left + er.width/2, cy = er.top - r.top + er.height/2;
-    var want = HOUSES[parseInt(el.dataset.house, 10)];
+    var want = HOUSES[houseIdx];
     var hx = want.x/100 * r.width, hy = want.y/100 * r.height;
     var dist = Math.hypot(cx - hx, cy - hy);
     var near = null, nearDist = 1e9;
@@ -328,15 +410,13 @@ function makeDraggable(el){
       if (d < nearDist){ nearDist = d; near = h; }
     });
     if (dist < r.width*0.12){
-      // keo dung chuong: ngoi vao, an, dem len
+      // keo dung chuong: ngoi vao dung cho
       placed = true;
       el.style.transition = 'left .35s ease, top .35s ease';
-      el.style.left = (want.x - want.w/2) + '%';
-      el.style.top = 'auto'; el.style.bottom = want.bottom + '%';
+      el.style.left = (want.x - snap.width/2) + '%';
+      el.style.top = 'auto'; el.style.bottom = snap.bottom + '%';
       setTimeout(function(){ el.style.transition=''; }, 400);
-      el.classList.add('eating');
-      count++; updateCounter(); beep(880,.2); speak(VI[count-1]);
-      if (count >= 3){ setTimeout(fireworks, 800); setTimeout(showPraise, 1600); }
+      onCorrect();
     } else if (near && nearDist < r.width*0.12){
       // keo sai chuong: lac dau roi quay ve
       el.classList.add('wrong');
