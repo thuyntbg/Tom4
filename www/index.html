@@ -10,12 +10,13 @@ html,body{height:100%;overflow:hidden;font-family:'Baloo 2',system-ui,-apple-sys
 body{touch-action:manipulation}
 .hidden{display:none!important}
 /* ===== HOME ===== */
-#home{height:100%;display:flex;flex-direction:column;background:linear-gradient(#7ec8f7,#bfe9ff 55%,#a8e6a1);overflow-y:auto;padding:8px 14px 12px}
+#home{height:100%;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(#7ec8f7,#bfe9ff 55%,#a8e6a1);overflow-y:auto;padding:8px 14px 12px;position:relative}
 #home h1{font-size:clamp(24px,4.5vw,34px);text-align:center;color:#1565c0;text-shadow:2px 2px 0 #fff,4px 4px 0 rgba(0,0,0,.08);letter-spacing:1px}
 #home .sub{text-align:center;color:#2e7d32;font-weight:700;margin:2px 0 6px;font-size:clamp(13px,2.5vw,16px)}
-#home .banner{width:100%;max-width:480px;margin:0 auto;border-radius:18px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.2);border:4px solid #fff}
-#home .banner img{width:100%;height:24vh;object-fit:cover;object-position:center;display:block}
-#grid{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;max-width:860px;width:100%;margin:10px auto 0}
+#home .banner{width:88%;max-width:640px;margin:4px auto 0;border-radius:18px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.2);border:4px solid #fff}
+#home .banner img{width:100%;height:auto;display:block}
+#btnSoundHome{position:absolute;top:10px;right:12px;width:48px;height:48px;border-radius:50%;border:3px solid #fff;background:#43a047;color:#fff;font-size:24px;font-weight:900;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.3);z-index:5}
+#grid{display:grid;grid-template-columns:repeat(10,1fr);gap:10px;max-width:760px;width:100%;margin:14px auto 0}
 .num{aspect-ratio:1.55;border:none;border-radius:13px;font-size:clamp(20px,3.2vw,27px);font-weight:900;color:#fff;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.18),0 6px 14px rgba(0,0,0,.15);transition:transform .12s}
 .num:active{transform:scale(.93)}
 .num.locked{opacity:.55;filter:saturate(.6)}
@@ -44,12 +45,13 @@ body{touch-action:manipulation}
 #flyer.fly{width:clamp(130px,17vw,200px);top:12%}
 #flyer.fly-plane{width:clamp(130px,17vw,200px);top:12%}
 #flyer.fly-dragon{width:clamp(130px,17vw,200px);top:12%}
-#flyer.fly-dove{width:clamp(130px,17vw,200px);top:12%}
+#flyer.fly-dove{width:clamp(150px,20vw,230px);top:8%}
 #flyer.fly .badge{right:-14px;top:-14px;width:52px;height:52px;font-size:32px}
 /* Anh dặn: so gan luon vao thiet bi/con vat, khong de rieng roi rac */
 #flyer.fly-plane .badge{left:50%;top:40%;width:52px;height:52px;font-size:32px;transform:translate(-50%,-50%)}
 #flyer.fly-dragon .badge{left:57%;top:65%;width:52px;height:52px;font-size:32px;transform:translate(-50%,-50%)}
-#flyer.fly-dove .badge{left:85%;top:56%;width:52px;height:52px;font-size:32px;transform:translate(-50%,-50%)}
+/* chim bo cau da kep san so 3 to trong hinh, khong can huy hieu rieng */
+#flyer.fly-dove .badge{display:none}
 /* animal tro 9 */
 .animal{position:absolute;width:clamp(150px,22vw,250px);z-index:10;cursor:pointer;will-change:transform,left,bottom;transition:none}
 .animal img{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2))}
@@ -107,24 +109,24 @@ body{touch-action:manipulation}
 .bowl.pop img{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
 /* fireworks */
 .fw{position:absolute;width:8px;height:8px;border-radius:50%;z-index:30;pointer-events:none}
-/* praise */
-#praise{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.35);z-index:40}
-#praise .card{background:#fff;border-radius:24px;padding:26px 28px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.35);max-width:88%}
-#praise h2{font-size:clamp(26px,6vw,40px);color:#e91e63}
-#praise p{font-size:clamp(16px,4vw,22px);color:#333;margin:8px 0 16px;font-weight:700}
-.bigbtn{border:none;border-radius:16px;padding:12px 22px;font-size:19px;font-weight:900;color:#fff;cursor:pointer;margin:4px;box-shadow:0 4px 0 rgba(0,0,0,.2)}
-.bigbtn.green{background:#43a047}.bigbtn.blue{background:#1e88e5}.bigbtn.orange{background:#fb8c00}
+/* xong bai: giu nguyen hinh cuoi, phao hoa toan man hinh, 3 icon nho phia duoi */
+#praise{position:absolute;inset:0;z-index:40;pointer-events:none}
+#praise .bar{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:center;gap:22px;animation:barin .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes barin{from{transform:translateY(70px);opacity:0}to{transform:translateY(0);opacity:1}}
+.praisebtn{pointer-events:auto;width:64px;height:64px;border-radius:50%;border:4px solid #fff;font-size:30px;font-weight:900;color:#fff;cursor:pointer;box-shadow:0 5px 14px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center}
+.praisebtn:active{transform:scale(.92)}
+.praisebtn.green{background:#43a047}.praisebtn.blue{background:#1e88e5}.praisebtn.orange{background:#fb8c00}
 @media (orientation:portrait){#rotateTip{display:flex}#stage{font-size:14px}}
 #rotateTip{position:absolute;inset:0;background:rgba(0,0,0,.6);color:#fff;display:none;align-items:center;justify-content:center;text-align:center;z-index:50;font-size:20px;font-weight:800;padding:20px}
 </style>
 </head>
 <body>
 <div id="home">
+  <button id="btnSoundHome" aria-label="Bật tắt tiếng">🔊</button>
   <h1>🐯 Bé Học Đếm 🐯</h1>
   <div class="sub">Chạm vào số để chơi nhé!</div>
-  <div class="banner"><img src="images/home.webp" alt="Bé Học Đếm"></div>
+  <div class="banner"><img src="images/home-banner.webp" alt="Bé Học Đếm"></div>
   <div id="grid"></div>
-  <div class="sub" style="margin-top:14px">Trò số 1, 2, 3, 9 đã mở — các số khác sắp có nhé!</div>
 </div>
 
 <div id="game" class="hidden">
@@ -136,12 +138,10 @@ body{touch-action:manipulation}
     </div>
     <div id="flyer" class="hidden"><img id="flyerImg" src="" alt=""><span id="flyerBadge" class="badge">9</span></div>
     <div id="rotateTip">📱 Xoay ngang điện thoại<br>để chơi cho đẹp nhé!</div>
-    <div id="praise" class="hidden"><div class="card">
-      <h2>🎉 Giỏi quá! 🎉</h2>
-      <p id="praiseText">Bé đã đếm đến 9 rồi!</p>
-      <button class="bigbtn green" id="btnAgain">🔁 Chơi lại</button>
-      <button class="bigbtn blue" id="btnHome2">🏠 Về trang chính</button>
-      <button class="bigbtn orange" id="btnNext">Bài tiếp theo ▶</button>
+    <div id="praise" class="hidden"><div class="bar">
+      <button class="praisebtn green" id="btnAgain" aria-label="Chơi lại">🔁</button>
+      <button class="praisebtn blue" id="btnHome2" aria-label="Về trang chính">🏠</button>
+      <button class="praisebtn orange" id="btnNext" aria-label="Bài tiếp theo">▶</button>
     </div></div>
   </div>
 </div>
@@ -168,30 +168,123 @@ for (var n = 1; n <= 20; n++) {
 }
 function showToast(t){ var el=document.getElementById('toast'); el.textContent=t; el.classList.add('show'); setTimeout(function(){el.classList.remove('show')},1800); }
 // ---- sound ----
-function beep(f,d){ if(!soundOn) return; try{ var ctx=new (window.AudioContext||window.webkitAudioContext)(); var o=ctx.createOscillator(), g=ctx.createGain(); o.frequency.value=f; o.type='sine'; g.gain.value=.18; o.connect(g); g.connect(ctx.destination); o.start(); g.gain.exponentialRampToValueAtTime(.001, ctx.currentTime+d); o.stop(ctx.currentTime+d);}catch(e){} }
+var actx = null, musicGain = null;
+function ensureCtx(){
+  if (!actx){
+    try{
+      actx = new (window.AudioContext||window.webkitAudioContext)();
+      musicGain = actx.createGain(); musicGain.gain.value = 0; musicGain.connect(actx.destination);
+    }catch(e){}
+  }
+  return actx;
+}
+function beep(f,d){
+  if(!soundOn || !ensureCtx()) return;
+  try{
+    if (actx.state === 'suspended') actx.resume();
+    var o=actx.createOscillator(), g=actx.createGain();
+    o.frequency.value=f; o.type='sine'; g.gain.value=.18;
+    o.connect(g); g.connect(actx.destination);
+    o.start(); g.gain.exponentialRampToValueAtTime(.001, actx.currentTime+d); o.stop(actx.currentTime+d);
+  }catch(e){}
+}
 function speak(t){ if(!soundOn) return; try{ if('speechSynthesis' in window){ var u=new SpeechSynthesisUtterance(t); u.lang='vi-VN'; speechSynthesis.cancel(); speechSynthesis.speak(u);} }catch(e){} }
-document.getElementById('btnSound').onclick = function(){ soundOn=!soundOn; this.textContent = soundOn?'🔊':'🔇'; };
+// ---- nhac vui nhon luc mo app / trang chinh ----
+var musicPlaying = false, musicTimer = null, nextLoopTime = 0;
+var EIGHTH = 0.24; // nhip vui ~125 BPM
+var MELODY = [[72,1],[76,1],[79,1],[76,1],[81,2],[79,2],[77,1],[76,1],[74,1],[76,1],[72,4],
+              [72,1],[76,1],[79,1],[76,1],[81,2],[84,2],[79,1],[76,1],[74,1],[71,1],[72,4]];
+var BASS = [[48,4],[55,4],[53,4],[48,4],[48,4],[53,4],[55,4],[48,4]];
+function midiHz(m){ return 440 * Math.pow(2, (m-69)/12); }
+function musicNote(midi, t, dur, type, vol){
+  var o=actx.createOscillator(), g=actx.createGain();
+  o.type=type; o.frequency.value=midiHz(midi);
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(vol, t+0.02);
+  g.gain.exponentialRampToValueAtTime(vol*0.55, t+dur*0.6);
+  g.gain.exponentialRampToValueAtTime(0.001, t+dur);
+  o.connect(g); g.connect(musicGain);
+  o.start(t); o.stop(t+dur+0.05);
+}
+function scheduleLoop(t0){
+  var t=t0;
+  MELODY.forEach(function(n){ musicNote(n[0], t, n[1]*EIGHTH*0.95, 'triangle', 0.16); t += n[1]*EIGHTH; });
+  var tb=t0;
+  BASS.forEach(function(n){ musicNote(n[0], tb, n[1]*EIGHTH*0.95, 'sine', 0.11); tb += n[1]*EIGHTH; });
+  return 32*EIGHTH;
+}
+function musicTick(){
+  while (nextLoopTime < actx.currentTime + 0.7){ nextLoopTime += scheduleLoop(nextLoopTime); }
+}
+function startMusic(){
+  if (musicPlaying || !soundOn || !ensureCtx()) return;
+  if (actx.state === 'suspended') actx.resume();
+  musicPlaying = true;
+  musicGain.gain.cancelScheduledValues(actx.currentTime);
+  musicGain.gain.setTargetAtTime(0.9, actx.currentTime, 0.15);
+  nextLoopTime = actx.currentTime + 0.08;
+  musicTick();
+  musicTimer = setInterval(musicTick, 250);
+}
+function stopMusic(){
+  if (!musicPlaying) return;
+  musicPlaying = false;
+  if (musicTimer){ clearInterval(musicTimer); musicTimer = null; }
+  if (actx && musicGain) musicGain.gain.setTargetAtTime(0, actx.currentTime, 0.08);
+}
+function syncSoundBtns(){
+  var t = soundOn ? '🔊' : '🔇';
+  document.getElementById('btnSound').textContent = t;
+  document.getElementById('btnSoundHome').textContent = t;
+}
+function toggleSound(){
+  soundOn = !soundOn; syncSoundBtns();
+  if (!soundOn) stopMusic();
+  else if (!document.getElementById('home').classList.contains('hidden')) startMusic();
+}
+document.getElementById('btnSound').onclick = toggleSound;
+document.getElementById('btnSoundHome').onclick = toggleSound;
+// mo app la co nhac; neu trinh duyet chan tu phat thi cham dau tien se bat
+['pointerdown','touchstart','click'].forEach(function(ev){
+  document.addEventListener(ev, function(e){
+    if (!ensureCtx()) return;
+    if (actx.state === 'suspended') actx.resume();
+    var homeVisible = !document.getElementById('home').classList.contains('hidden');
+    var onNum = e.target && e.target.closest && e.target.closest('.num');
+    if (homeVisible && !onNum) startMusic();
+  });
+});
 // ---- counter / dots ----
 var dotsEl = document.getElementById('dots');
 function buildDots(n){ dotsEl.innerHTML=''; for (var i=0;i<n;i++){ var d=document.createElement('span'); d.className='dot'; dotsEl.appendChild(d); } }
 function updateCounter(){ document.querySelector('#counter b').textContent = count + ' / ' + target; var ds=dotsEl.children; for(var i=0;i<target;i++) ds[i].classList.toggle('on', i<count); }
 function clearStage(){ var els=stage.querySelectorAll('.gel'); for(var i=0;i<els.length;i++) els[i].remove(); current=null; busy=false; }
-function goHome(){ document.getElementById('game').classList.add('hidden'); document.getElementById('home').classList.remove('hidden'); document.getElementById('praise').classList.add('hidden'); document.getElementById('flyer').classList.add('hidden'); clearStage(); started=false; }
+function goHome(){ document.getElementById('game').classList.add('hidden'); document.getElementById('home').classList.remove('hidden'); document.getElementById('praise').classList.add('hidden'); document.getElementById('flyer').classList.add('hidden'); clearStage(); started=false; startMusic(); }
 document.getElementById('btnHome').onclick = goHome;
 document.getElementById('btnHome2').onclick = goHome;
 document.getElementById('btnAgain').onclick = function(){ document.getElementById('praise').classList.add('hidden'); startGame(currentGame); };
 document.getElementById('btnNext').onclick = function(){ document.getElementById('praise').classList.add('hidden'); startGame(NEXT[currentGame]); };
-function fireworks(){
-  var cols=['#ff5252','#ffd740','#69f0ae','#40c4ff','#ff4081','#ffff00'];
-  for(var i=0;i<60;i++){
+function fireworkBurst(cx, cy, n){
+  var cols=['#ff5252','#ffd740','#69f0ae','#40c4ff','#ff4081','#ffff00','#b388ff'];
+  for(var i=0;i<n;i++){
     var f=document.createElement('div'); f.className='fw gel';
     f.style.background=cols[i%cols.length];
-    f.style.left='50%'; f.style.top='38%';
+    f.style.left=cx+'px'; f.style.top=cy+'px';
     stage.appendChild(f);
-    var a=Math.random()*Math.PI*2, r=90+Math.random()*170;
-    f.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+Math.cos(a)*r+'px,'+Math.sin(a)*r+'px) scale(.2)',opacity:0}],{duration:900+Math.random()*600,easing:'cubic-bezier(.1,.7,.3,1)'}).onfinish=(function(el){return function(){el.remove();}})(f);
+    var a=Math.random()*Math.PI*2, r=80+Math.random()*190;
+    f.animate([{transform:'translate(0,0) scale(1.2)',opacity:1},{transform:'translate('+Math.cos(a)*r+'px,'+Math.sin(a)*r+'px) scale(.2)',opacity:0}],{duration:900+Math.random()*700,easing:'cubic-bezier(.1,.7,.3,1)'}).onfinish=(function(el){return function(){el.remove();}})(f);
   }
+}
+function fireworks(){
+  fireworkBurst(stage.clientWidth/2, stage.clientHeight*0.38, 60);
   beep(880,.25); setTimeout(function(){beep(1174,.3)},180);
+}
+function fireworksShow(){
+  var W=stage.clientWidth, H=stage.clientHeight;
+  var spots=[[0.5,0.34],[0.2,0.26],[0.8,0.26],[0.34,0.52],[0.66,0.52],[0.5,0.2],[0.14,0.48],[0.86,0.48]];
+  spots.forEach(function(s,i){
+    setTimeout(function(){ fireworkBurst(W*s[0], H*s[1], 55); beep(700+Math.random()*520,.22); }, i*300);
+  });
 }
 function playMelody(){
   if(!soundOn) return;
@@ -199,10 +292,10 @@ function playMelody(){
   notes.forEach(function(f,i){ setTimeout(function(){ beep(f,.28); }, i*170); });
 }
 function showPraise(){
-  document.getElementById('praiseText').textContent = 'Bé đã đếm đến ' + target + ' rồi!';
+  // giu nguyen hinh cuoi, phao hoa toan man hinh + nhac vui, chi 3 icon nho phia duoi
   playMelody();
-  speak('Giỏi quá! Bé đã đếm đến ' + target + ' rồi!');
-  setTimeout(function(){ document.getElementById('praise').classList.remove('hidden'); }, 900);
+  fireworksShow();
+  setTimeout(function(){ document.getElementById('praise').classList.remove('hidden'); }, 700);
 }
 var NEXT = {1:2, 2:3, 3:9, 9:1};
 // ---- intro bay ngang chung: khinh khi cau / rong / may bay giay / chim bo cau ----
@@ -214,8 +307,9 @@ function flyIntro(img, num, kind, dur, cb){
   fl.classList.remove('hidden');
   fl.style.transition='none'; fl.style.left='0px'; fl.style.opacity='0';
   requestAnimationFrame(function(){
+    var endLeft = Math.max(0, stage.clientWidth - fl.offsetWidth - 8);
     fl.style.transition='left '+dur+'s linear, opacity .5s ease';
-    fl.style.left='calc(100% - 170px)'; fl.style.opacity='1';
+    fl.style.left=endLeft+'px'; fl.style.opacity='1';
     speak('Số ' + VI[num-1].toLowerCase());
     setTimeout(function(){ fl.style.opacity='0'; }, (dur*1000)-400);
     setTimeout(function(){ fl.classList.add('hidden'); cb(); }, (dur*1000)+100);
@@ -225,6 +319,7 @@ function flyIntro(img, num, kind, dur, cb){
 var BG = {1:'images/game1-bg.webp', 2:'images/game2-bg.webp', 3:'images/game3-bg.webp', 9:'images/game9-bg-clean.webp'};
 var TARGET = {1:1, 2:2, 3:3, 9:9};
 function startGame(n){
+  stopMusic();
   currentGame = n; target = TARGET[n];
   document.getElementById('home').classList.add('hidden');
   document.getElementById('game').classList.remove('hidden');
@@ -534,6 +629,8 @@ function nextAnimal(idx){
     requestAnimationFrame(jump);
   };
 }
+// mo app la phat nhac vui o trang chinh
+startMusic();
 </script>
 </body>
 </html>
