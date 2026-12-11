@@ -546,8 +546,9 @@ syncVolBars();
 var dotsEl = document.getElementById('dots');
 function buildDots(n){ dotsEl.innerHTML=''; for (var i=0;i<n;i++){ var d=document.createElement('span'); d.className='dot'; dotsEl.appendChild(d); } }
 function updateCounter(){ document.querySelector('#counter b').textContent = count + ' / ' + target; var ds=dotsEl.children; for(var i=0;i<target;i++) ds[i].classList.toggle('on', i<count); }
+var session=0;
 function clearStage(){ clearHintTimer(); var els=stage.querySelectorAll('.gel'); for(var i=0;i<els.length;i++) els[i].remove(); current=null; busy=false; }
-function goHome(){ clearPraiseTimer(); stopWaterSound(); document.getElementById('game').classList.add('hidden'); document.getElementById('home').classList.remove('hidden'); document.getElementById('praise').classList.add('hidden'); document.getElementById('flyer').classList.add('hidden'); clearStage(); started=false; startMusic(0.95); }
+function goHome(){ session++; clearPraiseTimer(); stopWaterSound(); document.getElementById('game').classList.add('hidden'); document.getElementById('home').classList.remove('hidden'); document.getElementById('praise').classList.add('hidden'); document.getElementById('flyer').classList.add('hidden'); clearStage(); started=false; startMusic(0.95); }
 document.getElementById('btnHome').onclick = goHome;
 document.getElementById('btnHome2').onclick = goHome;
 document.getElementById('btnAgain').onclick = function(){ clearPraiseTimer(); document.getElementById('praise').classList.add('hidden'); startGame(currentGame); };
@@ -597,6 +598,7 @@ function clearPraiseTimer(){
   document.getElementById('btnNext').classList.remove('counting');
 }
 function showPraise(){
+  if (count<target) return;
   // giu nguyen hinh cuoi, phao hoa dep toan man hinh + nhac qua bai hay, 3 icon nho phia duoi
   // khong bam gi thi 5 giay sau tu qua bai tiep theo
   passFanfare();
@@ -612,6 +614,7 @@ var NEXT = {1:2, 2:3, 3:4, 4:5, 5:6, 6:7, 7:8, 8:9, 9:10, 10:11, 11:12, 12:13, 1
 document.getElementById('btnSkip').onclick = function(){ startGame(NEXT[currentGame]); };
 // ---- intro bay ngang chung: khinh khi cau / rong / may bay giay / chim bo cau ----
 function flyIntro(img, num, kind, dur, cb){
+  var my=session;
   var fl = document.getElementById('flyer');
   document.getElementById('flyerImg').src = img;
   document.getElementById('flyerBadge').textContent = num;
@@ -623,14 +626,15 @@ function flyIntro(img, num, kind, dur, cb){
     fl.style.transition='left '+dur+'s linear, opacity .5s ease';
     fl.style.left=endLeft+'px'; fl.style.opacity='1';
     speak('Số ' + VI[num-1].toLowerCase());
-    setTimeout(function(){ fl.style.opacity='0'; }, (dur*1000)-400);
-    setTimeout(function(){ fl.classList.add('hidden'); stopMusic(); cb(); }, (dur*1000)+100);
+    setTimeout(function(){ if (my===session) fl.style.opacity='0'; }, (dur*1000)-400);
+    setTimeout(function(){ if (my!==session) return; fl.classList.add('hidden'); stopMusic(); cb(); }, (dur*1000)+100);
   });
 }
 // ---- bat dau game chung ----
 var BG = {1:'images/game1-bg.webp', 2:'images/game2-bg.webp', 3:'images/game3-bg.webp', 4:'images/game4-bg.webp', 5:'images/game5-bg.webp', 6:'images/game6-bg.webp', 7:'images/game7-bg.webp', 8:'images/game8-bg.webp', 9:'images/game9-bg-clean.webp', 10:'images/game10-bg.webp', 11:'images/game11-bg.webp', 12:'images/game12-bg.webp', 13:'images/game13-bg.webp', 14:'images/game14-bg.webp', 15:'images/game15-bg.webp'};
 var TARGET = {1:1, 2:2, 3:3, 4:4, 5:5, 6:6, 7:7, 8:8, 9:9, 10:10, 11:11, 12:12, 13:13, 14:14, 15:15};
 function startGame(n){
+  session++;
   clearPraiseTimer(); stopWaterSound();
   entryJingle(); startMusic(0.7);
   currentGame = n; target = TARGET[n];
@@ -1002,6 +1006,7 @@ function heartsAt(cx, cy){
   }
 }
 function feedItem(item, actor, soundFn, mouthFrac){
+  var my=session;
   if (item.dataset.done) return;
   item.dataset.done='1';
   item.classList.remove('wiggle');
@@ -1016,6 +1021,7 @@ function feedItem(item, actor, soundFn, mouthFrac){
     {transform:'translate('+dx+'px,'+dy+'px) scale(.18) rotate(28deg)',opacity:0.95,offset:0.92},
     {transform:'translate('+dx+'px,'+(dy+10)+'px) scale(.05)',opacity:0,offset:1}
   ],{duration:720,easing:'cubic-bezier(.3,.7,.4,1)'}).onfinish=function(){
+    if (my!==session) return;
     item.remove();
     actor.classList.remove('munch'); void actor.offsetWidth; actor.classList.add('munch');
     if (soundFn) soundFn();
@@ -1137,6 +1143,7 @@ var ANIMALS = [
   {k:'huou', name:'hươu'}, {k:'gautruc', name:'gấu trúc'}, {k:'sutu', name:'sư tử'}
 ];
 function nextAnimal(idx){
+  var my=session;
   if(idx>=9){ fireworks(); setTimeout(showPraise, 900); return; }
   var a=ANIMALS[idx];
   var el=document.createElement('div');
@@ -1146,6 +1153,7 @@ function nextAnimal(idx){
   // đi bộ ra mép vách trái (giữ nguyên kích thước)
   var x=-32, targetX=16;
   var step=function(){
+    if(my!==session) return;
     x+=0.7; el.style.left=x+'%';
     if(x<targetX){ requestAnimationFrame(step); }
     else { el.classList.remove('walking'); el.classList.add('waiting'); }
@@ -1158,6 +1166,7 @@ function nextAnimal(idx){
     // nhảy vòng cung (giữ nguyên kích thước)
     var t0=null, dur=800, x0=16, x1=62, b0=22, peak=18;
     function jump(ts){
+      if(my!==session) return;
       if(!t0) t0=ts; var p=Math.min(1,(ts-t0)/dur);
       var x=x0+(x1-x0)*p, b=b0 + Math.sin(p*Math.PI)*peak;
       el.style.left=x+'%'; el.style.bottom=b+'%';
@@ -1170,6 +1179,7 @@ function nextAnimal(idx){
         el.classList.add('walking');
         var xx=62;
         var walk=function(){
+          if(my!==session) return;
           xx+=0.7; el.style.left=xx+'%'; el.style.opacity=String(Math.max(0,1-(xx-78)/12));
           if(xx<94) requestAnimationFrame(walk);
           else { el.remove(); current=null; busy=false; nextAnimal(idx+1); }
@@ -1209,9 +1219,10 @@ function sipSound(){
 }
 // ---- tien ich di chuyen / keo ----
 function moveTo(el, left, bottom, dur, cb){
+  var my=session;
   el.style.transition='left '+dur+'s ease-in-out, bottom '+dur+'s ease-in-out';
   el.style.left=left+'%'; el.style.bottom=bottom+'%';
-  if (cb) setTimeout(cb, dur*1000+40);
+  if (cb) setTimeout(function(){ if (my===session) cb(); }, dur*1000+40);
 }
 function makeDraggable(el, onMove, opts){
   opts=opts||{};
@@ -1374,6 +1385,7 @@ function setupGame13(){
   function peck(i){
     if (busy) return;
     busy=true;
+    var my=session;
     var hp=pos[i];
     moveTo(bird, hp[0]+4.5, hp[1]-4, 0.6, function(){
       knockSound();
@@ -1384,6 +1396,7 @@ function setupGame13(){
       if (i===wormHole){
         holes[i].classList.add('worm-out');
         setTimeout(function(){
+          if (my!==session) return;
           munchSound();
           holes[i].classList.remove('worm-out');
           var c=centerOf(holes[i]);
@@ -1414,31 +1427,30 @@ function setupGame13(){
   });
   newWorm();
 }
-// ---- TRO 14: ga de trung, keo gio hung ----
+// ---- TRO 14: ga tu de trung moi 2 giay, keo gio hung ----
 function setupGame14(){
   var perch=document.createElement('div');
   perch.className='perch gel';
   stage.appendChild(perch);
-  var hen=addItem('game14-hen.webp', 43, 53, 28, 'wiggle', 0);
+  var hen=addActor('game14-hen.webp', 43, 53, 28);
   var basket=addItem('game14-basket.webp', 41, 4, 36, '', 0);
   makeDraggable(basket, null, {lockY:true});
-  var laying=false;
-  hintFilter=function(el){ return el===hen && !laying; };
-  hen.onclick=function(){
-    if (laying || count>=target) return;
-    laying=true;
-    clearHintVisual();
+  var my=session;
+  hintFilter=function(el){ return el===basket; };
+  function layEgg(){
+    if (my!==session || count>=target) return;
     cluckSound();
     hen.classList.remove('shake'); void hen.offsetWidth; hen.classList.add('shake');
     var hc=centerOf(hen);
     var egg=addItem('game14-egg.webp', 0, 50, 13, '', 0);
     egg.style.left=(hc.x-egg.offsetWidth/2)+'px';
     egg.style.bottom='50%';
-    egg.style.transition='bottom 2.3s ease-in';
+    egg.style.transition='bottom 2.2s ease-in';
     requestAnimationFrame(function(){ requestAnimationFrame(function(){
       egg.style.bottom='30%';
     }); });
     setTimeout(function(){
+      if (my!==session) return;
       var ec=centerOf(egg), bc=centerOf(basket);
       if (Math.abs(ec.x-bc.x)<bc.w*0.42){
         ding();
@@ -1453,12 +1465,11 @@ function setupGame14(){
           egg.animate([{opacity:1},{opacity:0}],{duration:500}).onfinish=(function(e2){return function(){e2.remove();};})(egg);
         }, 380);
       }
-      laying=false;
-      if (count<target){
-        moveTo(hen, 12+Math.random()*62, 53, 0.7, function(){ armHint(); });
-      }
-    }, 2400);
-  };
+    }, 2300);
+    moveTo(hen, 12+Math.random()*62, 53, 0.7);
+    setTimeout(layEgg, 2000);
+  }
+  setTimeout(layEgg, 600);
 }
 // ---- TRO 15: keo tau ngam bat ca ----
 function setupGame15(){
