@@ -1015,6 +1015,12 @@ function feedItem(item, actor, soundFn, mouthFrac){
   var mx=r.left-sr.left+r.width/2, my=r.top-sr.top+r.height*(mouthFrac||0.32);
   var dx=mx-c1.x, dy=my-c1.y;
   item.style.zIndex=14;
+  actor.animate([
+    {transform:'scale(1) rotate(0deg)'},
+    {transform:'scale(1.04,.96) rotate(-2deg)',offset:0.45},
+    {transform:'scale(1.07,1.05) rotate(2deg)',offset:0.8},
+    {transform:'scale(1) rotate(0deg)'}
+  ],{duration:720,easing:'ease-in-out'});
   item.animate([
     {transform:'translate(0,0) scale(1) rotate(0deg)',opacity:1,offset:0},
     {transform:'translate('+(dx*0.5)+'px,'+(dy-90)+'px) scale(.9) rotate(16deg)',opacity:1,offset:0.5},
@@ -1023,9 +1029,19 @@ function feedItem(item, actor, soundFn, mouthFrac){
   ],{duration:720,easing:'cubic-bezier(.3,.7,.4,1)'}).onfinish=function(){
     if (my!==session) return;
     item.remove();
-    actor.classList.remove('munch'); void actor.offsetWidth; actor.classList.add('munch');
     if (soundFn) soundFn();
     heartsAt(mx, my);
+    burstAt(mx, my, 12);
+    actor.animate([
+      {transform:'scale(1,1) rotate(0deg)'},
+      {transform:'scale(1.1,.88) rotate(-3deg)',offset:0.14},
+      {transform:'scale(.96,1.08) rotate(3deg)',offset:0.3},
+      {transform:'scale(1.1,.88) rotate(-3deg)',offset:0.46},
+      {transform:'scale(.96,1.08) rotate(3deg)',offset:0.62},
+      {transform:'scale(1.08,.92) rotate(0deg)',offset:0.76},
+      {transform:'translateY(-26px) scale(1.03,1.05)',offset:0.9},
+      {transform:'translateY(0) scale(1,1)'}
+    ],{duration:1050,easing:'ease-in-out'});
     countUp();
   };
 }
