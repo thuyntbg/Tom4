@@ -69,6 +69,26 @@ body{touch-action:manipulation}
 #flyer.fly-stork .badge{left:45%;top:55%;width:52px;height:52px;font-size:32px;transform:translate(-50%,-50%)}
 #flyer.fly-parrot .badge{left:45%;top:55%;width:52px;height:52px;font-size:32px;transform:translate(-50%,-50%)}
 #flyer.fly-owl .badge{left:50%;top:62%;width:52px;height:52px;font-size:32px;transform:translate(-50%,-50%)}
+#flyer.fly-squirrel{width:48vh;top:12%}
+#flyer.fly-ladybug{width:44vh;top:12%}
+#flyer.fly-dragonfly{width:48vh;top:12%}
+#flyer.fly-helicopter{width:44vh;top:10%}
+#flyer.fly-penguin{width:36vh;top:6%}
+#flyer.fly-dolphin{width:42vh;top:12%}
+#flyer.fly-squirrel .badge{left:50%;top:55%;width:56px;height:56px;font-size:28px;transform:translate(-50%,-50%)}
+#flyer.fly-ladybug .badge{left:50%;top:55%;width:56px;height:56px;font-size:28px;transform:translate(-50%,-50%)}
+#flyer.fly-dragonfly .badge{left:50%;top:45%;width:56px;height:56px;font-size:28px;transform:translate(-50%,-50%)}
+#flyer.fly-helicopter .badge{left:38%;top:62%;width:56px;height:56px;font-size:28px;transform:translate(-50%,-50%)}
+#flyer.fly-penguin .badge{left:50%;top:28%;width:56px;height:56px;font-size:28px;transform:translate(-50%,-50%)}
+#flyer.fly-dolphin .badge{left:55%;top:52%;width:56px;height:56px;font-size:28px;transform:translate(-50%,-50%)}
+.draggable{touch-action:none;cursor:grab}
+.item.flower{height:36vh}
+.item.flower img{height:100%;width:auto;margin:0 auto}
+.trunk13 img{width:100%;height:100%;object-fit:fill}
+.hole{border-radius:50%;background:radial-gradient(ellipse at center,#2d1a0e 55%,#4e342e 100%);box-shadow:inset 0 6px 14px rgba(0,0,0,.7);overflow:hidden}
+.hole img{width:72%;margin:6% auto 0;transform:translateY(65%) scale(.6);opacity:0;transition:transform .35s cubic-bezier(.2,1.6,.4,1),opacity .2s}
+.hole.worm-out img{transform:translateY(0) scale(1);opacity:1}
+.perch{position:absolute;left:8%;width:84%;bottom:52%;height:14px;background:#8d6e63;border-radius:8px;box-shadow:0 3px 6px rgba(0,0,0,.25);z-index:1}
 /* animal tro 9 */
 .animal{position:absolute;width:clamp(150px,22vw,250px);z-index:10;cursor:pointer;will-change:transform,left,bottom;transition:none}
 .animal img{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2))}
@@ -198,9 +218,9 @@ body{touch-action:manipulation}
 var APP_VERSION = "1.0.1";
 var soundOn = true, count = 0, target = 9, current = null, busy = false, started = false, currentGame = 9;
 var stage = document.getElementById('stage');
-var VI = ['Một','Hai','Ba','Bốn','Năm','Sáu','Bảy','Tám','Chín'];
+var VI = ['Một','Hai','Ba','Bốn','Năm','Sáu','Bảy','Tám','Chín','Mười','Mười một','Mười hai','Mười ba','Mười bốn','Mười lăm','Mười sáu','Mười bảy','Mười tám','Mười chín','Hai mươi'];
 var colors = ['#26a69a','#fb8c00','#8e24aa','#7cb342','#ec407a','#1e88e5','#fdd835','#ef5350','#26c6da','#ab47bc','#ef5350','#42a5f5','#ffa726','#7e57c2','#66bb6a','#ec407a','#26a69a','#fdd835','#ef5350','#1e88e5'];
-var PLAYABLE = [1,2,3,4,5,6,7,8,9];
+var PLAYABLE = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15];
 // ---- home grid ----
 var grid = document.getElementById('grid');
 for (var n = 1; n <= 20; n++) {
@@ -588,7 +608,7 @@ function showPraise(){
     praiseTimer = setTimeout(function(){ startGame(NEXT[currentGame]); }, 5000);
   }, 700);
 }
-var NEXT = {1:2, 2:3, 3:4, 4:5, 5:6, 6:7, 7:8, 8:9, 9:1};
+var NEXT = {1:2, 2:3, 3:4, 4:5, 5:6, 6:7, 7:8, 8:9, 9:10, 10:11, 11:12, 12:13, 13:14, 14:15, 15:1};
 document.getElementById('btnSkip').onclick = function(){ startGame(NEXT[currentGame]); };
 // ---- intro bay ngang chung: khinh khi cau / rong / may bay giay / chim bo cau ----
 function flyIntro(img, num, kind, dur, cb){
@@ -608,8 +628,8 @@ function flyIntro(img, num, kind, dur, cb){
   });
 }
 // ---- bat dau game chung ----
-var BG = {1:'images/game1-bg.webp', 2:'images/game2-bg.webp', 3:'images/game3-bg.webp', 4:'images/game4-bg.webp', 5:'images/game5-bg.webp', 6:'images/game6-bg.webp', 7:'images/game7-bg.webp', 8:'images/game8-bg.webp', 9:'images/game9-bg-clean.webp'};
-var TARGET = {1:1, 2:2, 3:3, 4:4, 5:5, 6:6, 7:7, 8:8, 9:9};
+var BG = {1:'images/game1-bg.webp', 2:'images/game2-bg.webp', 3:'images/game3-bg.webp', 4:'images/game4-bg.webp', 5:'images/game5-bg.webp', 6:'images/game6-bg.webp', 7:'images/game7-bg.webp', 8:'images/game8-bg.webp', 9:'images/game9-bg-clean.webp', 10:'images/game10-bg.webp', 11:'images/game11-bg.webp', 12:'images/game12-bg.webp', 13:'images/game13-bg.webp', 14:'images/game14-bg.webp', 15:'images/game15-bg.webp'};
+var TARGET = {1:1, 2:2, 3:3, 4:4, 5:5, 6:6, 7:7, 8:8, 9:9, 10:10, 11:11, 12:12, 13:13, 14:14, 15:15};
 function startGame(n){
   clearPraiseTimer(); stopWaterSound();
   entryJingle(); startMusic(0.7);
@@ -628,7 +648,13 @@ function startGame(n){
   else if (n === 6) flyIntro('images/fly-stork.webp', 6, 'fly-stork', 3.5, function(){ setupGame6(); armHint(); });
   else if (n === 7) flyIntro('images/fly-parrot.webp', 7, 'fly-parrot', 3.5, function(){ setupGame7(); armHint(); });
   else if (n === 8) flyIntro('images/fly-owl.webp', 8, 'fly-owl', 3.5, function(){ setupGame8(); armHint(); });
-  else flyIntro('images/animals/balloon.webp', 9, 'balloon', 4, function(){ nextAnimal(0); });
+  else if (n === 9) flyIntro('images/animals/balloon.webp', 9, 'balloon', 4, function(){ nextAnimal(0); });
+  else if (n === 10) flyIntro('images/fly-squirrel.webp', 10, 'fly-squirrel', 3.5, function(){ setupGame10(); armHint(); });
+  else if (n === 11) flyIntro('images/fly-ladybug.webp', 11, 'fly-ladybug', 3.5, function(){ setupGame11(); armHint(); });
+  else if (n === 12) flyIntro('images/fly-dragonfly.webp', 12, 'fly-dragonfly', 3.5, function(){ setupGame12(); armHint(); });
+  else if (n === 13) flyIntro('images/fly-helicopter.webp', 13, 'fly-helicopter', 3.5, function(){ setupGame13(); armHint(); });
+  else if (n === 14) flyIntro('images/fly-penguin.webp', 14, 'fly-penguin', 3.5, function(){ setupGame14(); armHint(); });
+  else flyIntro('images/fly-dolphin.webp', 15, 'fly-dolphin', 3.5, function(){ setupGame15(); armHint(); });
 }
 // ================= TRO 1: trung rong no =================
 function setupGame1(){
@@ -927,7 +953,7 @@ function showHint(){
 }
 function armHint(){
   clearHintTimer();
-  if (currentGame<4 || currentGame>8) return;
+  if ([4,5,6,7,8,10,11,12,13,14,15].indexOf(currentGame)<0) return;
   hintTimer=setTimeout(showHint, 7000);
 }
 stage.addEventListener('pointerdown', function(){
@@ -1023,24 +1049,29 @@ function setupGame5(){
     };
   });
 }
-// ---- TRO 6: ga con no ----
+// ---- TRO 6: cham ga con chay ve voi ga me ----
 function setupGame6(){
-  var pos=[[9,36],[41,39],[73,36],[9,7],[41,9],[73,7]];
+  addActor('game14-hen.webp', 74, 8, 38);
+  var slots=[[63,6],[70,4],[79,4],[86,6],[66,20],[84,20]];
+  var pos=[[4,40],[22,44],[40,40],[4,8],[22,10],[40,8]];
+  var arrived=0;
   pos.forEach(function(p,i){
-    var e=addItem('game6-egg.webp', p[0], p[1], 35, 'wiggle', i*0.18);
-    e.onclick=function(){
-      if (e.dataset.done) return;
-      e.dataset.done='1';
-      e.classList.remove('wiggle'); e.classList.add('shake');
-      beep(500,.12);
-      setTimeout(function(){
-        e.querySelector('img').src='images/game6-chick.webp';
-        e.classList.remove('shake'); e.classList.add('popin');
-        var c=centerOf(e);
-        chirpSound();
-        burstAt(c.x, c.y-c.h*0.25, 18);
+    var c=addItem('game6-chick.webp', p[0], p[1], 23, 'wiggle', i*0.15);
+    c.onclick=function(){
+      if (c.dataset.done) return;
+      c.dataset.done='1';
+      c.classList.remove('wiggle');
+      chirpSound();
+      var s=slots[arrived++];
+      c.querySelector('img').animate([
+        {transform:'translateY(0)'},{transform:'translateY(-26px)',offset:0.3},
+        {transform:'translateY(0)',offset:0.55},{transform:'translateY(-18px)',offset:0.8},{transform:'translateY(0)'}
+      ],{duration:900,easing:'ease-in-out'});
+      moveTo(c, s[0], s[1], 0.9, function(){
+        var cc=centerOf(c);
+        heartsAt(cc.x, cc.y-cc.h*0.3);
         countUp();
-      }, 620);
+      });
     };
   });
 }
@@ -1149,6 +1180,319 @@ function nextAnimal(idx){
     requestAnimationFrame(jump);
   };
 }
+// ---- am thanh them cho bai 10-15 ----
+function knockSound(){
+  if (!soundOn || !ensureCtx()) return;
+  if (actx.state === 'suspended') actx.resume();
+  var t=actx.currentTime;
+  tone(57, t, 0.14, 0.3); tone(57, t+0.16, 0.14, 0.3);
+  noiseHit(t, 0.06, 900, 'bandpass', 0.15); noiseHit(t+0.16, 0.06, 900, 'bandpass', 0.15);
+}
+function bubbleSound(){
+  if (!soundOn || !ensureCtx()) return;
+  if (actx.state === 'suspended') actx.resume();
+  var t=actx.currentTime;
+  noiseHit(t, 0.25, 800, 'bandpass', 0.16);
+  tone(79, t, 0.18, 0.12); tone(84, t+0.1, 0.22, 0.12); tone(88, t+0.2, 0.26, 0.1);
+}
+function cluckSound(){
+  if (!soundOn || !ensureCtx()) return;
+  if (actx.state === 'suspended') actx.resume();
+  var t=actx.currentTime;
+  tone(74, t, 0.12, 0.2); tone(70, t+0.13, 0.16, 0.2);
+}
+function sipSound(){
+  if (!soundOn || !ensureCtx()) return;
+  if (actx.state === 'suspended') actx.resume();
+  var t=actx.currentTime;
+  tone(79, t, 0.2, 0.14); tone(84, t+0.14, 0.2, 0.14); tone(88, t+0.28, 0.3, 0.12);
+}
+// ---- tien ich di chuyen / keo ----
+function moveTo(el, left, bottom, dur, cb){
+  el.style.transition='left '+dur+'s ease-in-out, bottom '+dur+'s ease-in-out';
+  el.style.left=left+'%'; el.style.bottom=bottom+'%';
+  if (cb) setTimeout(cb, dur*1000+40);
+}
+function makeDraggable(el, onMove, opts){
+  opts=opts||{};
+  el.classList.add('draggable');
+  var dragging=false, sx=0, sy=0, ox=0, oy=0;
+  el.addEventListener('pointerdown', function(e){
+    dragging=true; sx=e.clientX; sy=e.clientY;
+    var r=el.getBoundingClientRect(), sr=stage.getBoundingClientRect();
+    ox=r.left-sr.left; oy=sr.height-(r.bottom-sr.top);
+    try{ el.setPointerCapture(e.pointerId); }catch(err){}
+    e.preventDefault();
+  });
+  el.addEventListener('pointermove', function(e){
+    if (!dragging) return;
+    var sr=stage.getBoundingClientRect();
+    var nx=opts.lockX ? ox : ox+(e.clientX-sx);
+    var ny=opts.lockY ? oy : oy-(e.clientY-sy);
+    nx=Math.max(0, Math.min(sr.width-el.offsetWidth, nx));
+    ny=Math.max(0, Math.min(sr.height-el.offsetHeight, ny));
+    el.style.left=nx+'px'; el.style.bottom=ny+'px';
+    if (onMove) onMove();
+  });
+  el.addEventListener('pointerup', function(){ dragging=false; });
+  el.addEventListener('pointercancel', function(){ dragging=false; });
+}
+// ---- TRO 10: gau leo cay lay mat ong ----
+function setupGame10(){
+  addActor('game10-hive.webp', 63, 64, 19);
+  var bear=addItem('game10-bear.webp', 14, 5, 30, 'wiggle', 0);
+  var step=0;
+  bear.onclick=function(){
+    if (busy || step>=10) return;
+    busy=true; step++;
+    knockSound();
+    bear.querySelector('img').animate([
+      {transform:'scale(1)'},{transform:'scale(1.08,.94)',offset:0.4},{transform:'scale(1)'}
+    ],{duration:550,easing:'ease-in-out'});
+    moveTo(bear, 14+step*4.3, 5+step*4.5, 0.55, function(){
+      busy=false;
+      if (step>=10){
+        munchSound();
+        var c=centerOf(bear);
+        heartsAt(c.x+c.w*0.3, c.y-c.h*0.3);
+        burstAt(c.x+c.w*0.4, c.y-c.h*0.35, 20);
+      }
+      countUp();
+    });
+  };
+}
+// ---- TRO 11: ong lay mat hoa dung loai ----
+function setupGame11(){
+  var types=['game11-flower-red.webp','game11-flower-yellow.webp','game11-flower-purple.webp'];
+  var bee=addActor('game11-bee.webp', 43, 60, 30);
+  var bubble=document.createElement('div');
+  bubble.className='bubble gel';
+  bubble.innerHTML='<img alt="">';
+  stage.appendChild(bubble);
+  var flowers=[], want=0, wrongs=0;
+  hintFilter=function(el){ return !!el.dataset.flower && parseInt(el.dataset.type,10)===want; };
+  function placeFlower(f, i){
+    requestAnimationFrame(function(){
+      f.style.left='calc('+(8+i*16.5)+'% - '+(f.offsetWidth/2)+'px)';
+    });
+  }
+  function showWant(){
+    var present=flowers.map(function(f){ return parseInt(f.dataset.type,10); });
+    want=present[Math.floor(Math.random()*present.length)];
+    wrongs=0;
+    bubble.querySelector('img').src='images/'+types[want];
+    bubble.classList.remove('pop'); void bubble.offsetWidth; bubble.classList.add('pop');
+  }
+  function pick(f, i){
+    if (busy) return;
+    if (parseInt(f.dataset.type,10)!==want){
+      wrongs++;
+      f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake');
+      bee.classList.remove('nope'); void bee.offsetWidth; bee.classList.add('nope');
+      wrongSound();
+      bubble.classList.remove('pop'); void bubble.offsetWidth; bubble.classList.add('pop');
+      if (wrongs===2) speak('Bé chạm hoa giống hình trên đầu bạn ong nhé!');
+      if (wrongs>=3) showHint();
+      return;
+    }
+    busy=true;
+    var slotLeft=8+i*16.5;
+    bee.querySelector('img').style.transform = (slotLeft<50 ? 'scaleX(-1)' : '');
+    moveTo(bee, slotLeft-6, 40, 0.8, function(){
+      sipSound();
+      var c=centerOf(f);
+      burstAt(c.x, c.y-c.h*0.35, 16);
+      heartsAt(c.x, c.y-c.h*0.4);
+      countUp();
+      var nt=Math.floor(Math.random()*3);
+      f.dataset.type=nt;
+      f.querySelector('img').src='images/'+types[nt];
+      f.classList.remove('popin'); void f.offsetWidth; f.classList.add('popin');
+      placeFlower(f, i);
+      bee.querySelector('img').style.transform='';
+      moveTo(bee, 43, 60, 0.8, function(){
+        busy=false;
+        if (count<target) showWant(); else bubble.style.display='none';
+      });
+    });
+  }
+  shuffle([0,0,1,1,2,2]).forEach(function(t,i){
+    var f=addItem(types[t], 0, 5, 20, 'floaty', i*0.3);
+    f.classList.add('flower');
+    f.style.width='auto';
+    f.dataset.flower='1'; f.dataset.type=t;
+    placeFlower(f, i);
+    f.onclick=function(){ pick(f,i); };
+    flowers.push(f);
+  });
+  showWant();
+}
+// ---- TRO 12: keo sau bo doc canh an tao ----
+function setupGame12(){
+  var apples=[];
+  for (var i=0;i<12;i++){
+    var a=addItem('game12-apple.webp', 30+i*5.6, (i%2?62:56), 12, 'wiggle', i*0.1);
+    a.querySelector('img').style.filter='hue-rotate('+[0,60,120,200,300][i%5]+'deg)';
+    apples.push(a);
+  }
+  var cat=addItem('game12-caterpillar.webp', 3, 42, 36, '', 0);
+  cat.style.transition='width .4s ease';
+  var next=0, scale=1;
+  hintFilter=function(el){ return el===cat; };
+  function checkEat(){
+    if (next>=12) return;
+    var a=apples[next];
+    if (a.dataset.done) return;
+    var cc=centerOf(cat), ac=centerOf(a);
+    var headX=cc.x+cc.w*0.42;
+    if (Math.abs(headX-ac.x)<ac.w*0.85 && Math.abs(cc.y-ac.y)<cc.h*1.3){
+      a.dataset.done='1'; next++;
+      munchSound();
+      heartsAt(ac.x, ac.y);
+      a.animate([{transform:'scale(1)',opacity:1},{transform:'scale(.1)',opacity:0}],
+        {duration:450,easing:'ease-in'}).onfinish=(function(e2){return function(){e2.remove();};})(a);
+      scale+=0.035;
+      cat.style.width=(36*scale)+'vh';
+      countUp();
+    }
+  }
+  makeDraggable(cat, checkEat, {lockY:true});
+}
+// ---- TRO 13: cham lo cay, chim go kien mo bat sau ----
+function setupGame13(){
+  var trunk=document.createElement('div');
+  trunk.className='actor gel trunk13';
+  trunk.style.left='42%'; trunk.style.bottom='0';
+  trunk.style.width='30vh'; trunk.style.height='102vh';
+  trunk.innerHTML='<img src="images/game13-trunk.webp" alt="">';
+  stage.appendChild(trunk);
+  var bird=addActor('game13-woodpecker.webp', 60, 52, 30);
+  var pos=[[45.5,70],[51.5,70],[45.5,46],[51.5,46],[45.5,22],[51.5,22]];
+  var holes=[], wormHole=-1, wrongs=0;
+  hintFilter=function(el){ return el===holes[wormHole]; };
+  function newWorm(){ wormHole=Math.floor(Math.random()*6); wrongs=0; }
+  function peck(i){
+    if (busy) return;
+    busy=true;
+    var hp=pos[i];
+    moveTo(bird, hp[0]+4.5, hp[1]-4, 0.6, function(){
+      knockSound();
+      bird.querySelector('img').animate([
+        {transform:'rotate(0)'},{transform:'rotate(-18deg)',offset:0.35},
+        {transform:'rotate(0)',offset:0.55},{transform:'rotate(-18deg)',offset:0.8},{transform:'rotate(0)'}
+      ],{duration:650,easing:'ease-in-out'});
+      if (i===wormHole){
+        holes[i].classList.add('worm-out');
+        setTimeout(function(){
+          munchSound();
+          holes[i].classList.remove('worm-out');
+          var c=centerOf(holes[i]);
+          heartsAt(c.x, c.y);
+          countUp();
+          busy=false;
+          if (count<target) newWorm();
+        }, 700);
+      } else {
+        wrongs++;
+        setTimeout(function(){
+          bird.classList.remove('nope'); void bird.offsetWidth; bird.classList.add('nope');
+          if (wrongs>=2) showHint();
+          busy=false;
+        }, 680);
+      }
+    });
+  }
+  pos.forEach(function(p,i){
+    var h=document.createElement('div');
+    h.className='item gel hole';
+    h.style.left=p[0]+'%'; h.style.bottom=p[1]+'%';
+    h.style.width='9vh'; h.style.height='11vh';
+    h.innerHTML='<img src="images/game13-worm.webp" alt="">';
+    stage.appendChild(h);
+    holes.push(h);
+    h.onclick=function(){ peck(i); };
+  });
+  newWorm();
+}
+// ---- TRO 14: ga de trung, keo gio hung ----
+function setupGame14(){
+  var perch=document.createElement('div');
+  perch.className='perch gel';
+  stage.appendChild(perch);
+  var hen=addItem('game14-hen.webp', 43, 53, 28, 'wiggle', 0);
+  var basket=addItem('game14-basket.webp', 41, 4, 36, '', 0);
+  makeDraggable(basket, null, {lockY:true});
+  var laying=false;
+  hintFilter=function(el){ return el===hen && !laying; };
+  hen.onclick=function(){
+    if (laying || count>=target) return;
+    laying=true;
+    clearHintVisual();
+    cluckSound();
+    hen.classList.remove('shake'); void hen.offsetWidth; hen.classList.add('shake');
+    var hc=centerOf(hen);
+    var egg=addItem('game14-egg.webp', 0, 50, 13, '', 0);
+    egg.style.left=(hc.x-egg.offsetWidth/2)+'px';
+    egg.style.bottom='50%';
+    egg.style.transition='bottom 2.3s ease-in';
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){
+      egg.style.bottom='30%';
+    }); });
+    setTimeout(function(){
+      var ec=centerOf(egg), bc=centerOf(basket);
+      if (Math.abs(ec.x-bc.x)<bc.w*0.42){
+        ding();
+        heartsAt(bc.x, bc.y-bc.h*0.2);
+        egg.animate([{transform:'scale(1)',opacity:1},{transform:'translateY(30px) scale(.4)',opacity:0}],
+          {duration:450,easing:'ease-in'}).onfinish=(function(e2){return function(){e2.remove();};})(egg);
+        countUp();
+      } else {
+        egg.style.transition='bottom .35s ease-in';
+        egg.style.bottom='5%';
+        setTimeout(function(){
+          egg.animate([{opacity:1},{opacity:0}],{duration:500}).onfinish=(function(e2){return function(){e2.remove();};})(egg);
+        }, 380);
+      }
+      laying=false;
+      if (count<target){
+        moveTo(hen, 12+Math.random()*62, 53, 0.7, function(){ armHint(); });
+      }
+    }, 2400);
+  };
+}
+// ---- TRO 15: keo tau ngam bat ca ----
+function setupGame15(){
+  var fishes=[];
+  for (var i=0;i<15;i++){
+    var f=addItem('game15-fish.webp', 38+(i%5)*12.5, 12+Math.floor(i/5)*26, 15, 'floaty', i*0.2);
+    f.querySelector('img').style.filter='hue-rotate('+[0,60,140,200,300][i%5]+'deg)';
+    if (i%2===0) f.style.transform='scaleX(-1)';
+    fishes.push(f);
+  }
+  var sub=addItem('game15-submarine.webp', 4, 36, 54, 'floaty', 0);
+  hintFilter=function(el){ return el===sub; };
+  function checkCatch(){
+    var sc=centerOf(sub);
+    var noseX=sc.x+sc.w*0.45, noseY=sc.y;
+    fishes.forEach(function(f){
+      if (f.dataset.done) return;
+      var fc=centerOf(f);
+      if (Math.hypot(fc.x-noseX, fc.y-noseY)<fc.w*0.95){
+        f.dataset.done='1';
+        bubbleSound();
+        burstAt(fc.x, fc.y, 14);
+        var dx=sc.x-fc.x, dy=sc.y-fc.y;
+        f.animate([
+          {transform:(f.style.transform||'')+' translate(0,0) scale(1)',opacity:1},
+          {transform:(f.style.transform||'')+' translate('+dx+'px,'+dy+'px) scale(.15)',opacity:0}
+        ],{duration:600,easing:'ease-in'}).onfinish=(function(e2){return function(){e2.remove();};})(f);
+        countUp();
+      }
+    });
+  }
+  makeDraggable(sub, checkCatch, {});
+}
+
 // mo app la phat nhac vui o trang chinh
 startMusic(0.95);
 </script>
