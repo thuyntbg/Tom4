@@ -42,14 +42,21 @@ body{touch-action:manipulation}
 #flyer.balloon{width:clamp(100px,13vw,140px);top:18%}
 #flyer.balloon .badge{left:50%;top:24%;width:56px;height:56px;font-size:34px;transform:translate(-50%,-50%)}
 #flyer.fly{width:clamp(130px,17vw,200px);top:12%}
+#flyer.fly-plane{width:clamp(130px,17vw,200px);top:12%}
+#flyer.fly-dragon{width:clamp(130px,17vw,200px);top:12%}
+#flyer.fly-dove{width:clamp(130px,17vw,200px);top:12%}
 #flyer.fly .badge{right:-14px;top:-14px;width:52px;height:52px;font-size:32px}
+/* Anh dặn: so gan luon vao thiet bi/con vat, khong de rieng roi rac */
+#flyer.fly-plane .badge{left:50%;top:40%;width:52px;height:52px;font-size:32px;transform:translate(-50%,-50%)}
+#flyer.fly-dragon .badge{left:57%;top:65%;width:52px;height:52px;font-size:32px;transform:translate(-50%,-50%)}
+#flyer.fly-dove .badge{left:85%;top:56%;width:52px;height:52px;font-size:32px;transform:translate(-50%,-50%)}
 /* animal tro 9 */
 .animal{position:absolute;width:clamp(150px,22vw,250px);z-index:10;cursor:pointer;will-change:transform,left,bottom;transition:none}
 .animal img{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2))}
 .animal.walking img{animation:bob .32s infinite alternate ease-in-out}
 @keyframes bob{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-7px) rotate(3deg)}}
 .animal.waiting{animation:idle 1.4s infinite ease-in-out}
-@keyframes idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes idle{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.03)}}
 /* tro 1: trung rong */
 .egg{position:absolute;left:50%;bottom:20%;width:clamp(160px,20vw,260px);transform:translateX(-50%);z-index:10;cursor:pointer}
 .egg img{width:100%;display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
@@ -74,10 +81,16 @@ body{touch-action:manipulation}
 /* cay trong tro 2: giu de tuoi, cay lon dan qua cac nac */
 .plant{position:absolute;bottom:8%;width:clamp(100px,13vw,180px);height:clamp(170px,22vw,300px);z-index:10;cursor:pointer;touch-action:none}
 .plant img{position:absolute;left:0;bottom:0;width:100%;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2))}
-.plant .stem{transform-origin:50% 100%}
-.plant .bloom{display:none}
+.plant .stem{transform-origin:50% 100%;transition:transform .15s ease-out}
+.plant .bloom{display:none;left:20%;top:0;bottom:auto;width:60%}
 .plant .bloom.go{animation:bloom .7s cubic-bezier(.2,1.5,.4,1)}
 .plant.watering{filter:brightness(1.08)}
+/* skill Tom: cay dung dua nhe khi cho (idle) + goi y sau 7 giay khong cham */
+.plant{transform-origin:50% 100%;animation:sway 3.2s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.plant.hint{animation:sway 3.2s ease-in-out infinite,hintglow 1s ease-in-out infinite}
+@keyframes hintglow{0%,100%{filter:brightness(1.05) drop-shadow(0 0 4px rgba(255,215,0,.4))}50%{filter:brightness(1.25) drop-shadow(0 0 16px rgba(255,215,0,.95))}}
+.spark{position:absolute;width:10px;height:10px;border-radius:50%;z-index:13;pointer-events:none;margin:-5px 0 0 -5px}
 /* tro 3: keo cho vao chuong theo co */
 .dog{position:absolute;z-index:10;cursor:grab;touch-action:none;will-change:left,top;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2))}
 .dog img{width:100%;display:block}
@@ -219,9 +232,9 @@ function startGame(n){
   clearStage();
   stage.style.backgroundImage = "url('" + BG[n] + "')";
   count = 0; buildDots(target); updateCounter(); busy=false; started=true;
-  if (n === 1) flyIntro('images/fly-dragon.webp', 1, 'fly', 4.5, setupGame1);
-  else if (n === 2) flyIntro('images/fly-plane.webp', 2, 'fly', 4.5, setupGame2);
-  else if (n === 3) flyIntro('images/fly-dove.webp', 3, 'fly', 4.5, setupGame3);
+  if (n === 1) flyIntro('images/fly-dragon.webp', 1, 'fly-dragon', 4.5, setupGame1);
+  else if (n === 2) flyIntro('images/fly-plane.webp', 2, 'fly-plane', 4.5, setupGame2);
+  else if (n === 3) flyIntro('images/fly-dove.webp', 3, 'fly-dove', 4.5, setupGame3);
   else flyIntro('images/animals/balloon.webp', 9, 'balloon', 5, function(){ nextAnimal(0); });
 }
 // ================= TRO 1: trung rong no =================
@@ -251,24 +264,44 @@ function setupGame2(){
   var mk = document.createElement('div');
   mk.className = 'monkey gel bob'; mk.innerHTML = '<img src="images/game2-monkey.webp" alt="Khỉ con">';
   stage.appendChild(mk);
+  // skill Tom: goi y sau 7 giay khong tuong tac — nhap nhay nhe cay de dan be
+  var plantEls = [];
+  var hintTimer = null;
+  function clearHint(){
+    if (hintTimer){ clearTimeout(hintTimer); hintTimer = null; }
+    plantEls.forEach(function(p){ p.classList.remove('hint'); });
+  }
+  function armHint(){
+    hintTimer = setTimeout(function(){
+      plantEls.forEach(function(p){ p.classList.add('hint'); });
+    }, 7000);
+  }
+  // Anh dặn: cay phai nam tren luong (giua luong dat), khong xuong ranh
   var flowers = [
-    {img:'images/game2-flower1.webp', left:'30%'},
-    {img:'images/game2-flower2.webp', left:'69%'}
+    {img:'images/game2-flower1.webp', left:'19%'},
+    {img:'images/game2-flower2.webp', left:'67%'}
   ];
   flowers.forEach(function(f){
     var el = document.createElement('div');
     el.className = 'plant gel'; el.style.left = f.left;
     el.innerHTML = '<img class="stem" src="images/game2-stem.webp" alt="Cây non"><img class="bloom" src="' + f.img + '" alt="Bông hoa">';
     stage.appendChild(el);
+    plantEls.push(el);
     var stem = el.querySelector('.stem'), bl = el.querySelector('.bloom');
     var held = 0, holding = false, done = false, growTimer = null, dropTimer = null;
     function stageOf(t){ return t < 0.6 ? 0 : t < 1.3 ? 1 : t < 2.0 ? 2 : 3; }
+    var bloomed = false;
     function render(){
       var s = stageOf(held);
-      if (s >= 3){ stem.style.display='none'; bl.style.display='block'; }
-      else {
-        stem.style.display='block'; bl.style.display='none';
-        stem.style.transform = 'scale(' + (s === 0 ? 0.35 : s === 1 ? 0.6 : 0.85) + ')';
+      // Anh dặn: than cay luon hien va lon lien tuc; hoa no o dinh cay (vi tri nu), khong xuong dat
+      var sc = 0.35 + Math.min(held/2.4, 1) * 0.65;
+      stem.style.display='block';
+      stem.style.transform = 'scale(' + sc.toFixed(3) + ')';
+      if (s >= 3){
+        bl.style.display='block';
+        if (!bloomed){ bloomed = true; bl.classList.add('go'); }
+      } else {
+        bl.style.display='none';
       }
     }
     render();
@@ -285,10 +318,25 @@ function setupGame2(){
         {transform:'translate(' + (fx-mx) + 'px,' + (fy-my) + 'px)', opacity:.9}
       ], {duration:500, easing:'ease-in'}).onfinish = function(){ d.remove(); };
     }
+    // skill Tom: hoa no thi bung tia sang nho an mung 1-2 giay tai cho
+    function sparkleAt(){
+      var cols=['#ffd740','#ff8a65','#69f0ae','#40c4ff','#ff4081'];
+      var r = el.getBoundingClientRect(), sr = stage.getBoundingClientRect();
+      var cx = r.left - sr.left + r.width/2, cy = r.top - sr.top + r.height*0.35;
+      for(var i=0;i<10;i++){
+        var s=document.createElement('div'); s.className='spark gel';
+        s.style.background=cols[i%cols.length];
+        s.style.left=cx+'px'; s.style.top=cy+'px';
+        stage.appendChild(s);
+        var a=Math.random()*Math.PI*2, d=30+Math.random()*50;
+        s.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:'translate('+Math.cos(a)*d+'px,'+Math.sin(a)*d+'px) scale(.2)',opacity:0}],{duration:600+Math.random()*300,easing:'cubic-bezier(.1,.7,.3,1)'}).onfinish=(function(el2){return function(){el2.remove();}})(s);
+      }
+    }
     function startWater(e){
       if (done || holding || busy) return;
       e.preventDefault();
       holding = true; busy = true;
+      clearHint();
       el.classList.add('watering');
       var r = stage.getBoundingClientRect();
       var fr = el.getBoundingClientRect();
@@ -301,7 +349,7 @@ function setupGame2(){
         if (held >= 2.4){
           stopWater();
           done = true; busy = false;
-          bl.classList.add('go');
+          sparkleAt(); clearHint();
           count++; updateCounter(); beep(880,.2); speak(VI[count-1]);
           mk.classList.remove('tiltL'); mk.classList.remove('tiltR');
           if (count >= 2){ setTimeout(fireworks, 700); setTimeout(showPraise, 1500); }
@@ -320,6 +368,7 @@ function setupGame2(){
     el.addEventListener('pointercancel', stopWater);
     el.addEventListener('pointerleave', stopWater);
   });
+  armHint();
 }
 // ================= TRO 3: 2 nac - keo cho ve chuong, roi keo bat an ve chuong =================
 // kich thuoc lech to - nho ro rang de be de phan biet: cho to 24vw / vua 17vw / be 10vw;
