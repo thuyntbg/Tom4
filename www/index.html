@@ -15,7 +15,14 @@ body{touch-action:manipulation}
 #home .sub{text-align:center;color:#2e7d32;font-weight:700;margin:2px 0 6px;font-size:clamp(13px,2.5vw,16px)}
 #home .banner{width:88%;max-width:640px;margin:4px auto 0;border-radius:18px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.2);border:4px solid #fff}
 #home .banner img{width:100%;height:auto;display:block}
-#btnSoundHome{position:absolute;top:10px;right:12px;width:48px;height:48px;border-radius:50%;border:3px solid #fff;background:#43a047;color:#fff;font-size:24px;font-weight:900;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.3);z-index:5}
+.volctl{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.88);border:3px solid #fff;border-radius:999px;padding:4px 8px;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+#volHome{position:absolute;top:10px;right:12px;z-index:5}
+.volbtn{width:40px;height:40px;border-radius:50%;border:none;background:#43a047;color:#fff;font-size:27px;font-weight:900;cursor:pointer;line-height:1;padding:0}
+.volbtn:active{transform:scale(.92)}
+.volbars{display:flex;align-items:flex-end;gap:3px;height:24px}
+.volbars i{width:6px;background:#cfd8dc;border-radius:3px;display:block}
+.volbars i:nth-child(1){height:8px}.volbars i:nth-child(2){height:13px}.volbars i:nth-child(3){height:18px}.volbars i:nth-child(4){height:24px}
+.volbars i.on{background:#43a047}
 #grid{display:grid;grid-template-columns:repeat(10,1fr);gap:10px;max-width:760px;width:100%;margin:14px auto 0}
 .num{aspect-ratio:1.55;border:none;border-radius:13px;font-size:clamp(20px,3.2vw,27px);font-weight:900;color:#fff;cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.18),0 6px 14px rgba(0,0,0,.15);transition:transform .12s}
 .num:active{transform:scale(.93)}
@@ -98,8 +105,9 @@ body{touch-action:manipulation}
 .actor{position:absolute;z-index:10}
 .actor img{width:100%;display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
 .actor.bob img{animation:idle 1.8s infinite ease-in-out}
-.actor.munch img{animation:munch .45s ease-in-out}
-@keyframes munch{0%,100%{transform:scale(1)}35%{transform:scale(1.09) rotate(-2deg)}70%{transform:scale(1.05) rotate(2deg)}}
+.actor.munch img{animation:munch .95s ease-in-out}
+@keyframes munch{0%,100%{transform:scale(1)}15%{transform:scale(1.1,.93)}30%{transform:scale(1.04,1.07)}45%{transform:scale(1.1,.93)}60%{transform:scale(1.04,1.07)}78%{transform:scale(1.08,.96)}}
+.heart{position:absolute;z-index:15;pointer-events:none;font-size:34px;transform:translate(-50%,-50%)}
 .item{position:absolute;z-index:11;cursor:pointer;touch-action:none}
 .item img{width:100%;display:block;filter:drop-shadow(0 5px 8px rgba(0,0,0,.22));pointer-events:none}
 .item.wiggle img{animation:wiggle 1.6s ease-in-out infinite}
@@ -108,6 +116,15 @@ body{touch-action:manipulation}
 @keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
 .item.shake img{animation:shake .4s ease-in-out 2}
 .item.popin img{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+.actor.nope img{animation:nope .5s ease-in-out}
+@keyframes nope{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+.bubble{position:absolute;left:56%;bottom:76%;width:17vh;height:17vh;background:#fff;border-radius:50%;z-index:13;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.25);border:4px solid #ffd1e8}
+.bubble img{width:72%;display:block}
+.bubble::after,.bubble::before{content:'';position:absolute;background:#fff;border:3px solid #ffd1e8;border-radius:50%}
+.bubble::after{width:26px;height:26px;left:-16px;bottom:-8px}
+.bubble::before{width:15px;height:15px;left:-34px;bottom:-26px}
+.bubble.pop{animation:bubblepop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes bubblepop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
 /* tro 3: keo cho vao chuong theo co */
 .dog{position:absolute;z-index:10;cursor:grab;touch-action:none;will-change:left,top;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2))}
 .dog img{width:100%;display:block}
@@ -139,7 +156,7 @@ body{touch-action:manipulation}
 </head>
 <body>
 <div id="home">
-  <button id="btnSoundHome" aria-label="Bật tắt tiếng">🔊</button>
+  <div class="volctl" id="volHome"><button class="volbtn" data-d="-1" aria-label="Giảm âm lượng">−</button><div class="volbars"><i></i><i></i><i></i><i></i></div><button class="volbtn" data-d="1" aria-label="Tăng âm lượng">+</button></div>
   <h1>🐯 Bé Học Đếm 🐯</h1>
   <div class="sub">Chạm vào số để chơi nhé!</div>
   <div class="banner"><img src="images/home-banner.webp" alt="Bé Học Đếm"></div>
@@ -150,7 +167,7 @@ body{touch-action:manipulation}
   <div id="stage">
     <div id="topbar">
       <button class="iconbtn" id="btnHome" aria-label="Về trang chính">🏠</button>
-      <button class="iconbtn green" id="btnSound" aria-label="Bật tắt tiếng">🔊</button>
+      <div class="volctl" id="volGame"><button class="volbtn" data-d="-1" aria-label="Giảm âm lượng">−</button><div class="volbars"><i></i><i></i><i></i><i></i></div><button class="volbtn" data-d="1" aria-label="Tăng âm lượng">+</button></div>
       <div id="counter">Đếm: <b>0 / 9</b><div id="dots"></div></div>
     </div>
     <div id="flyer" class="hidden"><img id="flyerImg" src="" alt=""><span id="flyerBadge" class="badge">9</span></div>
@@ -185,12 +202,17 @@ for (var n = 1; n <= 20; n++) {
 }
 function showToast(t){ var el=document.getElementById('toast'); el.textContent=t; el.classList.add('show'); setTimeout(function(){el.classList.remove('show')},1800); }
 // ---- sound ----
-var actx = null, musicGain = null;
+var actx = null, musicGain = null, masterGain = null, noiseBuf = null;
+var VOL_GAINS = [0, 0.3, 0.55, 0.8, 1];
+var volLevel = 3;
+try{ var savedVol = parseInt(localStorage.getItem('tom4vol'), 10); if (savedVol>=0 && savedVol<=4) volLevel = savedVol; }catch(e){}
+soundOn = volLevel > 0;
 function ensureCtx(){
   if (!actx){
     try{
       actx = new (window.AudioContext||window.webkitAudioContext)();
-      musicGain = actx.createGain(); musicGain.gain.value = 0; musicGain.connect(actx.destination);
+      masterGain = actx.createGain(); masterGain.gain.value = VOL_GAINS[volLevel]; masterGain.connect(actx.destination);
+      musicGain = actx.createGain(); musicGain.gain.value = 0; musicGain.connect(masterGain);
     }catch(e){}
   }
   return actx;
@@ -201,34 +223,75 @@ function beep(f,d){
     if (actx.state === 'suspended') actx.resume();
     var o=actx.createOscillator(), g=actx.createGain();
     o.frequency.value=f; o.type='sine'; g.gain.value=.18;
-    o.connect(g); g.connect(actx.destination);
+    o.connect(g); g.connect(masterGain);
     o.start(); g.gain.exponentialRampToValueAtTime(.001, actx.currentTime+d); o.stop(actx.currentTime+d);
   }catch(e){}
 }
 function speak(t){ if(!soundOn) return; try{ if('speechSynthesis' in window){ var u=new SpeechSynthesisUtterance(t); u.lang='vi-VN'; speechSynthesis.cancel(); speechSynthesis.speak(u);} }catch(e){} }
 // ---- nhac vui nhon luc mo app / trang chinh ----
 var musicPlaying = false, musicTimer = null, nextLoopTime = 0;
-var EIGHTH = 0.24; // nhip vui ~125 BPM
-var MELODY = [[72,1],[76,1],[79,1],[76,1],[81,2],[79,2],[77,1],[76,1],[74,1],[76,1],[72,4],
-              [72,1],[76,1],[79,1],[76,1],[81,2],[84,2],[79,1],[76,1],[74,1],[71,1],[72,4]];
-var BASS = [[48,4],[55,4],[53,4],[48,4],[48,4],[53,4],[55,4],[48,4]];
+var EIGHTH = 60/112/2; // nhac nen moi 112 BPM, vong 8 o nhip
+var MEL_BARS = [
+ [[76,1],[79,1],[84,2],[79,1],[81,1],[76,2]],
+ [[76,1],[81,1],[84,2],[83,1],[81,1],[79,1],[76,1]],
+ [[77,1],[81,1],[84,2],[81,1],[79,1],[77,1],[76,1]],
+ [[74,1],[79,1],[83,1],[86,2],[83,1],[79,1],[81,1]],
+ [[84,2],[79,1],[76,1],[79,1],[81,1],[79,1],[76,1]],
+ [[76,1],[81,1],[84,1],[88,2],[86,1],[84,1],[83,1]],
+ [[81,1],[77,1],[81,1],[84,2],[83,1],[81,1],[79,1]],
+ [[79,1],[83,1],[86,2],[83,1],[79,3]]
+];
+var CHORDS = [[48,[72,76,79]],[45,[69,72,76]],[41,[65,69,72]],[43,[67,71,74]],
+              [48,[72,76,79]],[45,[69,72,76]],[41,[65,69,72]],[43,[67,71,74]]];
 function midiHz(m){ return 440 * Math.pow(2, (m-69)/12); }
-function musicNote(midi, t, dur, type, vol){
-  var o=actx.createOscillator(), g=actx.createGain();
-  o.type=type; o.frequency.value=midiHz(midi);
-  g.gain.setValueAtTime(0, t);
-  g.gain.linearRampToValueAtTime(vol, t+0.02);
-  g.gain.exponentialRampToValueAtTime(vol*0.55, t+dur*0.6);
-  g.gain.exponentialRampToValueAtTime(0.001, t+dur);
-  o.connect(g); g.connect(musicGain);
-  o.start(t); o.stop(t+dur+0.05);
+function boxNote(midi, t, vol, tau, pan){
+  var f=midiHz(midi), out=musicGain;
+  if (pan && actx.createStereoPanner){ var p=actx.createStereoPanner(); p.pan.value=pan; p.connect(musicGain); out=p; }
+  [[1,1],[2,0.35],[3,0.12]].forEach(function(h){
+    var o=actx.createOscillator(), g=actx.createGain();
+    o.type='sine'; o.frequency.value=f*h[0];
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(vol*h[1], t+0.008);
+    g.gain.exponentialRampToValueAtTime(0.0008, t+tau*3.2);
+    o.connect(g); g.connect(out);
+    o.start(t); o.stop(t+tau*3.2+0.05);
+  });
+}
+function shaker(t, vol){
+  if (!noiseBuf){
+    noiseBuf = actx.createBuffer(1, Math.floor(actx.sampleRate*0.2), actx.sampleRate);
+    var d=noiseBuf.getChannelData(0);
+    for (var i=0;i<d.length;i++) d[i]=Math.random()*2-1;
+  }
+  var src=actx.createBufferSource(); src.buffer=noiseBuf;
+  var f=actx.createBiquadFilter(); f.type='highpass'; f.frequency.value=6000;
+  var g=actx.createGain();
+  g.gain.setValueAtTime(vol, t);
+  g.gain.exponentialRampToValueAtTime(0.0008, t+0.07);
+  src.connect(f); f.connect(g); g.connect(musicGain);
+  src.start(t); src.stop(t+0.09);
 }
 function scheduleLoop(t0){
-  var t=t0;
-  MELODY.forEach(function(n){ musicNote(n[0], t, n[1]*EIGHTH*0.95, 'triangle', 0.16); t += n[1]*EIGHTH; });
-  var tb=t0;
-  BASS.forEach(function(n){ musicNote(n[0], tb, n[1]*EIGHTH*0.95, 'sine', 0.11); tb += n[1]*EIGHTH; });
-  return 32*EIGHTH;
+  for (var bar=0; bar<8; bar++){
+    var bt=t0+bar*8*EIGHTH, bass=CHORDS[bar][0], arp=CHORDS[bar][1];
+    var t=bt;
+    MEL_BARS[bar].forEach(function(n){
+      boxNote(n[0], t, 0.30, 0.30, 0);
+      if (n[1]>=2) boxNote(n[0]+12, t, 0.05, 0.22, 0.15);
+      t += n[1]*EIGHTH;
+    });
+    var pat=[0,1,2,1,0,1,2,1];
+    for (var i=0;i<8;i++){
+      boxNote(arp[pat[i]], bt+i*EIGHTH, 0.085, 0.20, i%2 ? 0.35 : -0.35);
+      shaker(bt+i*EIGHTH, i%2 ? 0.028 : 0.016);
+    }
+    boxNote(bass+12, bt, 0.20, 0.20, 0);
+    boxNote(bass+12, bt+4*EIGHTH, 0.18, 0.20, 0);
+    boxNote(bass+19, bt+6*EIGHTH, 0.14, 0.18, 0);
+    boxNote(84, bt+2*EIGHTH, 0.05, 0.035, -0.15);
+    boxNote(84, bt+6*EIGHTH, 0.05, 0.035, -0.15);
+  }
+  return 64*EIGHTH;
 }
 function musicTick(){
   while (nextLoopTime < actx.currentTime + 0.7){ nextLoopTime += scheduleLoop(nextLoopTime); }
@@ -266,7 +329,7 @@ function tone(midi, t, dur, vol){
     g.gain.setValueAtTime(0, t);
     g.gain.linearRampToValueAtTime(p[1], t+0.012);
     g.gain.exponentialRampToValueAtTime(0.0008, t+dur);
-    o.connect(g); g.connect(actx.destination);
+    o.connect(g); g.connect(masterGain);
     o.start(t); o.stop(t+dur+0.05);
   });
 }
@@ -325,7 +388,7 @@ function startWaterSound(){
   var lfo=actx.createOscillator(); lfo.frequency.value=6;
   var lfoG=actx.createGain(); lfoG.gain.value=500;
   lfo.connect(lfoG); lfoG.connect(bp.frequency);
-  src.connect(bp); bp.connect(lp); lp.connect(g); g.connect(actx.destination);
+  src.connect(bp); bp.connect(lp); lp.connect(g); g.connect(masterGain);
   src.start(); lfo.start();
   waterNodes={src:src, g:g, lfo:lfo};
 }
@@ -347,14 +410,14 @@ function fireworkSound(){
   o.frequency.exponentialRampToValueAtTime(45, t+0.35);
   g.gain.setValueAtTime(0.2, t);
   g.gain.exponentialRampToValueAtTime(0.001, t+0.4);
-  o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+0.45);
+  o.connect(g); g.connect(masterGain); o.start(t); o.stop(t+0.45);
   for (var i=0;i<7;i++){
     var s=actx.createBufferSource(); s.buffer=noiseBuffer();
     var hp=actx.createBiquadFilter(); hp.type='highpass'; hp.frequency.value=2500;
     var ng=actx.createGain(); var st=t+0.08+Math.random()*0.5;
     ng.gain.setValueAtTime(0.04+Math.random()*0.035, st);
     ng.gain.exponentialRampToValueAtTime(0.001, st+0.06);
-    s.connect(hp); hp.connect(ng); ng.connect(actx.destination);
+    s.connect(hp); hp.connect(ng); ng.connect(masterGain);
     s.start(st, Math.random()*1.5); s.stop(st+0.08);
   }
 }
@@ -364,7 +427,7 @@ function noiseHit(t, dur, freq, type, vol){
   var g=actx.createGain();
   g.gain.setValueAtTime(vol, t);
   g.gain.exponentialRampToValueAtTime(0.001, t+dur);
-  s.connect(f); f.connect(g); g.connect(actx.destination);
+  s.connect(f); f.connect(g); g.connect(masterGain);
   s.start(t, Math.random()*1.5); s.stop(t+dur+0.03);
 }
 function munchSound(){
@@ -383,7 +446,7 @@ function popSound(){
   o.frequency.exponentialRampToValueAtTime(140, t+0.13);
   g.gain.setValueAtTime(0.22, t);
   g.gain.exponentialRampToValueAtTime(0.001, t+0.15);
-  o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+0.17);
+  o.connect(g); g.connect(masterGain); o.start(t); o.stop(t+0.17);
   noiseHit(t, 0.07, 3200, 'highpass', 0.1);
 }
 function chirpSound(){
@@ -403,21 +466,39 @@ function gulpSound(){
   o.frequency.exponentialRampToValueAtTime(300, t+0.26);
   g.gain.setValueAtTime(0.18, t);
   g.gain.exponentialRampToValueAtTime(0.001, t+0.3);
-  o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+0.32);
+  o.connect(g); g.connect(masterGain); o.start(t); o.stop(t+0.32);
   noiseHit(t+0.16, 0.08, 700, 'bandpass', 0.1);
 }
-function syncSoundBtns(){
-  var t = soundOn ? '🔊' : '🔇';
-  document.getElementById('btnSound').textContent = t;
-  document.getElementById('btnSoundHome').textContent = t;
+function wrongSound(){
+  if (!soundOn || !ensureCtx()) return;
+  if (actx.state === 'suspended') actx.resume();
+  var t=actx.currentTime;
+  tone(76, t, 0.22, 0.1); tone(72, t+0.16, 0.32, 0.1);
 }
-function toggleSound(){
-  soundOn = !soundOn; syncSoundBtns();
+function syncVolBars(){
+  document.querySelectorAll('.volbars').forEach(function(bars){
+    bars.querySelectorAll('i').forEach(function(bar, i){
+      bar.classList.toggle('on', i < volLevel);
+    });
+  });
+}
+function changeVol(d){
+  volLevel = Math.max(0, Math.min(4, volLevel + d));
+  try{ localStorage.setItem('tom4vol', String(volLevel)); }catch(e){}
+  soundOn = volLevel > 0;
+  syncVolBars();
+  if (ensureCtx()){
+    if (actx.state === 'suspended') actx.resume();
+    masterGain.gain.setTargetAtTime(VOL_GAINS[volLevel], actx.currentTime, 0.05);
+  }
   if (!soundOn){ stopMusic(); stopWaterSound(); }
-  else startMusic(document.getElementById('home').classList.contains('hidden') ? 0.48 : 0.95);
+  else if (!musicPlaying) startMusic(document.getElementById('home').classList.contains('hidden') ? 0.48 : 0.95);
+  if (soundOn) ding();
 }
-document.getElementById('btnSound').onclick = toggleSound;
-document.getElementById('btnSoundHome').onclick = toggleSound;
+document.querySelectorAll('.volbtn').forEach(function(b){
+  b.onclick = function(){ changeVol(parseInt(b.dataset.d, 10)); };
+});
+syncVolBars();
 // mo app la co nhac; neu trinh duyet chan tu phat thi cham dau tien se bat
 ['pointerdown','touchstart','click'].forEach(function(ev){
   document.addEventListener(ev, function(e){
@@ -805,7 +886,7 @@ function makeDraggable(el, houseIdx, snap, onCorrect){
 function addActor(img, left, bottom, widthVw){
   var el=document.createElement('div');
   el.className='actor gel bob';
-  el.style.left=left+'%'; el.style.bottom=bottom+'%'; el.style.width=widthVw+'vw';
+  el.style.left=left+'%'; el.style.bottom=bottom+'%'; el.style.width=widthVw+'vh';
   el.innerHTML='<img src="images/'+img+'" alt="">';
   stage.appendChild(el);
   return el;
@@ -813,7 +894,7 @@ function addActor(img, left, bottom, widthVw){
 function addItem(img, left, bottom, widthVw, anim, delay){
   var el=document.createElement('div');
   el.className='item gel '+(anim||'wiggle');
-  el.style.left=left+'%'; el.style.bottom=bottom+'%'; el.style.width=widthVw+'vw';
+  el.style.left=left+'%'; el.style.bottom=bottom+'%'; el.style.width=widthVw+'vh';
   el.innerHTML='<img src="images/'+img+'" alt="">';
   if (delay) el.querySelector('img').style.animationDelay=delay+'s';
   stage.appendChild(el);
@@ -846,38 +927,54 @@ function centerOf(el){
   var r=el.getBoundingClientRect(), sr=stage.getBoundingClientRect();
   return {x:r.left-sr.left+r.width/2, y:r.top-sr.top+r.height/2, w:r.width, h:r.height};
 }
-function feedItem(item, actor, soundFn){
+function heartsAt(cx, cy){
+  for(var i=0;i<3;i++){
+    var h=document.createElement('div'); h.className='heart gel'; h.textContent='💗';
+    h.style.left=(cx+(i-1)*44)+'px'; h.style.top=cy+'px';
+    stage.appendChild(h);
+    h.animate([
+      {transform:'translate(-50%,-50%) scale(.5)',opacity:0,offset:0},
+      {transform:'translate(-50%,-130%) scale(1.15)',opacity:1,offset:0.35},
+      {transform:'translate(-50%,-260%) scale(.9)',opacity:0,offset:1}
+    ],{duration:1050,delay:i*130,easing:'ease-out'}).onfinish=(function(e2){return function(){e2.remove();}})(h);
+  }
+}
+function feedItem(item, actor, soundFn, mouthFrac){
   if (item.dataset.done) return;
   item.dataset.done='1';
   item.classList.remove('wiggle');
-  var c1=centerOf(item), c2=centerOf(actor);
-  var dx=c2.x-c1.x, dy=(c2.y-c2.h*0.12)-c1.y;
+  var c1=centerOf(item);
+  var r=actor.getBoundingClientRect(), sr=stage.getBoundingClientRect();
+  var mx=r.left-sr.left+r.width/2, my=r.top-sr.top+r.height*(mouthFrac||0.32);
+  var dx=mx-c1.x, dy=my-c1.y;
   item.style.zIndex=14;
   item.animate([
     {transform:'translate(0,0) scale(1) rotate(0deg)',opacity:1,offset:0},
-    {transform:'translate('+(dx*0.55)+'px,'+(dy-70)+'px) scale(.85) rotate(14deg)',opacity:1,offset:0.55},
-    {transform:'translate('+dx+'px,'+dy+'px) scale(.25) rotate(24deg)',opacity:0,offset:1}
-  ],{duration:620,easing:'cubic-bezier(.3,.7,.4,1)'}).onfinish=function(){
+    {transform:'translate('+(dx*0.5)+'px,'+(dy-90)+'px) scale(.9) rotate(16deg)',opacity:1,offset:0.5},
+    {transform:'translate('+dx+'px,'+dy+'px) scale(.18) rotate(28deg)',opacity:0.95,offset:0.92},
+    {transform:'translate('+dx+'px,'+(dy+10)+'px) scale(.05)',opacity:0,offset:1}
+  ],{duration:720,easing:'cubic-bezier(.3,.7,.4,1)'}).onfinish=function(){
     item.remove();
     actor.classList.remove('munch'); void actor.offsetWidth; actor.classList.add('munch');
     if (soundFn) soundFn();
+    heartsAt(mx, my);
     countUp();
   };
 }
 // ---- TRO 4: tho an ca rot ----
 function setupGame4(){
-  var bunny=addActor('game4-bunny.webp', 66, 9, 25);
+  var bunny=addActor('game4-bunny.webp', 66, 6, 53);
   [3,17,31,45].forEach(function(x,i){
-    var c=addItem('game4-carrot.webp', x, 11, 11.5, 'wiggle', i*0.22);
-    c.onclick=function(){ feedItem(c, bunny, munchSound); };
+    var c=addItem('game4-carrot.webp', x, 8, 26, 'wiggle', i*0.22);
+    c.onclick=function(){ feedItem(c, bunny, munchSound, 0.40); };
   });
 }
 // ---- TRO 5: bong bay ----
 function setupGame5(){
   var hues=[0,205,55,120,320];
-  var pos=[[4,40],[23,50],[42,54],[61,50],[80,40]];
+  var pos=[[5,38],[24,48],[43,52],[62,48],[81,38]];
   pos.forEach(function(p,i){
-    var b=addItem('game5-balloon.webp', p[0], p[1], 14, 'floaty', i*0.35);
+    var b=addItem('game5-balloon.webp', p[0], p[1], 26, 'floaty', i*0.35);
     b.querySelector('img').style.filter='hue-rotate('+hues[i]+'deg) drop-shadow(0 5px 8px rgba(0,0,0,.22))';
     b.onclick=function(){
       if (b.dataset.done) return;
@@ -892,9 +989,9 @@ function setupGame5(){
 }
 // ---- TRO 6: ga con no ----
 function setupGame6(){
-  var pos=[[8,35],[40,38],[72,35],[8,7],[40,9],[72,7]];
+  var pos=[[9,36],[41,39],[73,36],[9,7],[41,9],[73,7]];
   pos.forEach(function(p,i){
-    var e=addItem('game6-egg.webp', p[0], p[1], 17, 'wiggle', i*0.18);
+    var e=addItem('game6-egg.webp', p[0], p[1], 35, 'wiggle', i*0.18);
     e.onclick=function(){
       if (e.dataset.done) return;
       e.dataset.done='1';
@@ -913,23 +1010,53 @@ function setupGame6(){
 }
 // ---- TRO 7: khi an chuoi ----
 function setupGame7(){
-  var monkey=addActor('game7-monkey.webp', 36, 45, 28);
+  var monkey=addActor('game7-monkey.webp', 39.5, 38, 41.5);
   for (var i=0;i<7;i++){
     (function(i){
-      var b=addItem('game7-banana.webp', 4+i*13.2, 7, 7.5, 'wiggle', i*0.16);
-      b.onclick=function(){ feedItem(b, monkey, munchSound); };
+      var b=addItem('game7-banana.webp', 5+i*13.2, 6, 15, 'wiggle', i*0.16);
+      b.onclick=function(){ feedItem(b, monkey, munchSound, 0.30); };
     })(i);
   }
 }
-// ---- TRO 8: quai vat an banh ----
+// ---- TRO 8: quai vat muon loai banh nao, be cham dung loai do ----
 function setupGame8(){
-  var monster=addActor('game8-monster.webp', 35, 32, 30);
-  for (var i=0;i<8;i++){
-    (function(i){
-      var c=addItem('game8-cake.webp', 1.5+i*12.2, 7, 10, 'wiggle', i*0.14);
-      c.onclick=function(){ feedItem(c, monster, gulpSound); };
-    })(i);
+  var monster=addActor('game8-monster.webp', 37.5, 29, 52);
+  var types=['game8-cake.webp','game8-donut.webp','game8-choco.webp','game8-cookie.webp'];
+  var bubble=document.createElement('div');
+  bubble.className='bubble gel';
+  bubble.innerHTML='<img alt="">';
+  stage.appendChild(bubble);
+  var wants=shuffle([0,0,1,1,2,2,3,3]);
+  var wi=0, want=wants[0];
+  function showWant(){
+    want=wants[wi];
+    bubble.querySelector('img').src='images/'+types[want];
+    bubble.classList.remove('pop'); void bubble.offsetWidth; bubble.classList.add('pop');
   }
+  function pickCake(c){
+    if (c.dataset.done || busy) return;
+    if (parseInt(c.dataset.type,10) !== want){
+      c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake');
+      monster.classList.remove('nope'); void monster.offsetWidth; monster.classList.add('nope');
+      wrongSound();
+      bubble.classList.remove('pop'); void bubble.offsetWidth; bubble.classList.add('pop');
+      return;
+    }
+    busy=true;
+    feedItem(c, monster, gulpSound, 0.42);
+    wi++;
+    setTimeout(function(){
+      busy=false;
+      if (wi<wants.length) showWant();
+      else bubble.style.display='none';
+    }, 950);
+  }
+  shuffle([0,0,1,1,2,2,3,3]).forEach(function(t,i){
+    var c=addItem(types[t], 1.5+i*12.2, 6, 20.5, 'wiggle', i*0.14);
+    c.dataset.type=t;
+    c.onclick=function(){ pickCake(c); };
+  });
+  showWant();
 }
 // ================= TRO 9: thu nhay qua vach da =================
 function animalImg(kind){ return '<img src="images/animals/' + kind + '.png" alt="">'; }
