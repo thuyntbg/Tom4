@@ -23,7 +23,7 @@ body{touch-action:manipulation}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
 #toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:#333;color:#fff;padding:12px 20px;border-radius:30px;font-weight:700;font-size:17px;opacity:0;pointer-events:none;transition:.25s;z-index:99;white-space:nowrap}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-/* ===== GAME 9 ===== */
+/* ===== GAME (chung) ===== */
 #game{position:fixed;inset:0;background:#000}
 #stage{position:absolute;inset:0;background:url('images/game9-bg-clean.webp') center/cover no-repeat;overflow:hidden}
 #topbar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:10px 12px;z-index:20}
@@ -34,15 +34,51 @@ body{touch-action:manipulation}
 #dots{display:flex;gap:6px;justify-content:center;padding:2px}
 .dot{width:13px;height:13px;border-radius:50%;background:rgba(255,255,255,.55);border:2px solid #fff}
 .dot.on{background:#ffeb3b}
-#balloonIntro{position:absolute;top:18%;left:0;width:clamp(100px,13vw,140px);z-index:15;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
-#balloonIntro img{width:100%;display:block}
-/* animal: sprite cat tu hinh mau, co to bang con trong mau, giu nguyen kich thuoc truoc/sau khi nhay */
+/* intro bay ngang: khinh khi cau / rong / may bay giay / chim bo cau */
+#flyer{position:absolute;left:0;z-index:15;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+#flyer img{width:100%;display:block;animation:flybob .5s infinite alternate ease-in-out}
+@keyframes flybob{from{transform:translateY(-4px) rotate(-1.5deg)}to{transform:translateY(5px) rotate(1.5deg)}}
+#flyer .badge{position:absolute;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;background:#e91e63;border:3px solid #fff;border-radius:50%;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+#flyer.balloon{width:clamp(100px,13vw,140px);top:18%}
+#flyer.balloon .badge{left:50%;top:24%;width:56px;height:56px;font-size:34px;transform:translate(-50%,-50%)}
+#flyer.fly{width:clamp(130px,17vw,200px);top:12%}
+#flyer.fly .badge{right:-14px;top:-14px;width:52px;height:52px;font-size:32px}
+/* animal tro 9 */
 .animal{position:absolute;width:clamp(150px,22vw,250px);z-index:10;cursor:pointer;will-change:transform,left,bottom;transition:none}
 .animal img{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2))}
 .animal.walking img{animation:bob .32s infinite alternate ease-in-out}
 @keyframes bob{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-7px) rotate(3deg)}}
 .animal.waiting{animation:idle 1.4s infinite ease-in-out}
 @keyframes idle{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+/* tro 1: trung rong */
+.egg{position:absolute;left:50%;bottom:20%;width:clamp(160px,20vw,260px);transform:translateX(-50%);z-index:10;cursor:pointer}
+.egg img{width:100%;display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+.egg.shake img{animation:shake .45s ease-in-out 2}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+.dragon{position:absolute;left:50%;bottom:20%;width:clamp(150px,19vw,250px);transform:translateX(-50%);z-index:10}
+.dragon img{width:100%;display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+.dragon.pop img{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+/* tro 2: khi tuoi hoa */
+.monkey{position:absolute;left:50%;top:8%;width:clamp(150px,19vw,250px);transform:translateX(-50%);z-index:10;transition:transform .5s}
+.monkey img{width:100%;display:block;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+.monkey.bob img{animation:idle 1.6s infinite ease-in-out}
+.monkey.tiltL{transform:translateX(-50%) rotate(-9deg)}
+.monkey.tiltR{transform:translateX(-50%) rotate(9deg)}
+.flower{position:absolute;bottom:8%;width:clamp(100px,13vw,180px);z-index:10;cursor:pointer;transform-origin:50% 100%}
+.flower img{width:100%;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2))}
+.flower.bud img{transform:scale(.55)}
+.flower.bloom img{animation:bloom .7s cubic-bezier(.2,1.5,.4,1)}
+@keyframes bloom{0%{transform:scale(.55)}60%{transform:scale(1.18) rotate(-4deg)}100%{transform:scale(1) rotate(0)}}
+.drop{position:absolute;width:10px;height:14px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#29b6f6;z-index:12;pointer-events:none;box-shadow:0 0 4px rgba(41,182,246,.7)}
+/* tro 3: keo cho vao chuong theo co */
+.dog{position:absolute;z-index:10;cursor:grab;touch-action:none;will-change:left,top;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2))}
+.dog img{width:100%;display:block}
+.dog.dragging{cursor:grabbing;z-index:14;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
+.dog.eating img{animation:eat .5s infinite alternate ease-in-out}
+@keyframes eat{from{transform:translateY(0)}to{transform:translateY(-6px)}}
+.dog.wrong img{animation:wrongshake .4s ease-in-out 2}
+@keyframes wrongshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
 /* fireworks */
 .fw{position:absolute;width:8px;height:8px;border-radius:50%;z-index:30;pointer-events:none}
 /* praise */
@@ -62,7 +98,7 @@ body{touch-action:manipulation}
   <div class="sub">Chạm vào số để chơi nhé!</div>
   <div class="banner"><img src="images/home.webp" alt="Bé Học Đếm"></div>
   <div id="grid"></div>
-  <div class="sub" style="margin-top:14px">Trò số 9 đã mở — các số khác sắp có nhé!</div>
+  <div class="sub" style="margin-top:14px">Trò số 1, 2, 3, 9 đã mở — các số khác sắp có nhé!</div>
 </div>
 
 <div id="game" class="hidden">
@@ -72,11 +108,11 @@ body{touch-action:manipulation}
       <button class="iconbtn green" id="btnSound" aria-label="Bật tắt tiếng">🔊</button>
       <div id="counter">Đếm: <b>0 / 9</b><div id="dots"></div></div>
     </div>
-    <div id="balloonIntro" class="hidden"><img src="images/animals/balloon9.png" alt="Khinh khí cầu số 9"></div>
+    <div id="flyer" class="hidden"><img id="flyerImg" src="" alt=""><span id="flyerBadge" class="badge">9</span></div>
     <div id="rotateTip">📱 Xoay ngang điện thoại<br>để chơi cho đẹp nhé!</div>
     <div id="praise" class="hidden"><div class="card">
       <h2>🎉 Giỏi quá! 🎉</h2>
-      <p>Bé đã đếm đến 9 rồi!</p>
+      <p id="praiseText">Bé đã đếm đến 9 rồi!</p>
       <button class="bigbtn green" id="btnAgain">Chơi lại ▶</button>
       <button class="bigbtn blue" id="btnHome2">Về trang chính 🏠</button>
     </div></div>
@@ -86,18 +122,20 @@ body{touch-action:manipulation}
 
 <script>
 var APP_VERSION = "1.0.1";
-var soundOn = true, count = 0, current = null, busy = false, started = false;
+var soundOn = true, count = 0, target = 9, current = null, busy = false, started = false, currentGame = 9;
 var stage = document.getElementById('stage');
+var VI = ['Một','Hai','Ba','Bốn','Năm','Sáu','Bảy','Tám','Chín'];
 var colors = ['#26a69a','#fb8c00','#8e24aa','#7cb342','#ec407a','#1e88e5','#fdd835','#ef5350','#26c6da','#ab47bc','#ef5350','#42a5f5','#ffa726','#7e57c2','#66bb6a','#ec407a','#26a69a','#fdd835','#ef5350','#1e88e5'];
+var PLAYABLE = [1,2,3,9];
 // ---- home grid ----
 var grid = document.getElementById('grid');
 for (var n = 1; n <= 20; n++) {
   (function(n){
     var b = document.createElement('button');
-    b.className = 'num' + (n === 9 ? ' playable' : ' locked');
+    b.className = 'num' + (PLAYABLE.indexOf(n) >= 0 ? ' playable' : ' locked');
     b.style.background = colors[n-1];
     b.textContent = n;
-    b.onclick = function(){ if (n === 9) startGame9(); else showToast('Trò số ' + n + ' sắp có nhé!'); };
+    b.onclick = function(){ if (PLAYABLE.indexOf(n) >= 0) startGame(n); else showToast('Trò số ' + n + ' sắp có nhé!'); };
     grid.appendChild(b);
   })(n);
 }
@@ -106,24 +144,19 @@ function showToast(t){ var el=document.getElementById('toast'); el.textContent=t
 function beep(f,d){ if(!soundOn) return; try{ var ctx=new (window.AudioContext||window.webkitAudioContext)(); var o=ctx.createOscillator(), g=ctx.createGain(); o.frequency.value=f; o.type='sine'; g.gain.value=.18; o.connect(g); g.connect(ctx.destination); o.start(); g.gain.exponentialRampToValueAtTime(.001, ctx.currentTime+d); o.stop(ctx.currentTime+d);}catch(e){} }
 function speak(t){ if(!soundOn) return; try{ if('speechSynthesis' in window){ var u=new SpeechSynthesisUtterance(t); u.lang='vi-VN'; speechSynthesis.cancel(); speechSynthesis.speak(u);} }catch(e){} }
 document.getElementById('btnSound').onclick = function(){ soundOn=!soundOn; this.textContent = soundOn?'🔊':'🔇'; };
-// ---- animals: sprite cat tu hinh mau (cuu/kylan/soi/ho) + ve cung phong cach (cao/tho/huou/gautruc/sutu) ----
-function animalImg(kind){ return '<img src="images/animals/' + kind + '.png" alt="">'; }
-var ANIMALS = [
-  {k:'cuu', name:'cừu'}, {k:'kylan', name:'kỳ lân'}, {k:'soi', name:'sói'},
-  {k:'ho', name:'hổ'}, {k:'cao', name:'cáo'}, {k:'tho', name:'thỏ'},
-  {k:'huou', name:'hươu'}, {k:'gautruc', name:'gấu trúc'}, {k:'sutu', name:'sư tử'}
-];
+// ---- counter / dots ----
 var dotsEl = document.getElementById('dots');
-for (var i=0;i<9;i++){ var d=document.createElement('span'); d.className='dot'; dotsEl.appendChild(d); }
-function updateCounter(){ document.querySelector('#counter b').textContent = count + ' / 9'; var ds=dotsEl.children; for(var i=0;i<9;i++) ds[i].classList.toggle('on', i<count); }
-function goHome(){ document.getElementById('game').classList.add('hidden'); document.getElementById('home').classList.remove('hidden'); if(current){ current.remove(); current=null; } busy=false; started=false; }
+function buildDots(n){ dotsEl.innerHTML=''; for (var i=0;i<n;i++){ var d=document.createElement('span'); d.className='dot'; dotsEl.appendChild(d); } }
+function updateCounter(){ document.querySelector('#counter b').textContent = count + ' / ' + target; var ds=dotsEl.children; for(var i=0;i<target;i++) ds[i].classList.toggle('on', i<count); }
+function clearStage(){ var els=stage.querySelectorAll('.gel'); for(var i=0;i<els.length;i++) els[i].remove(); current=null; busy=false; }
+function goHome(){ document.getElementById('game').classList.add('hidden'); document.getElementById('home').classList.remove('hidden'); document.getElementById('praise').classList.add('hidden'); document.getElementById('flyer').classList.add('hidden'); clearStage(); started=false; }
 document.getElementById('btnHome').onclick = goHome;
 document.getElementById('btnHome2').onclick = goHome;
-document.getElementById('btnAgain').onclick = function(){ document.getElementById('praise').classList.add('hidden'); startGame9(); };
+document.getElementById('btnAgain').onclick = function(){ document.getElementById('praise').classList.add('hidden'); startGame(currentGame); };
 function fireworks(){
   var cols=['#ff5252','#ffd740','#69f0ae','#40c4ff','#ff4081','#ffff00'];
   for(var i=0;i<60;i++){
-    var f=document.createElement('div'); f.className='fw';
+    var f=document.createElement('div'); f.className='fw gel';
     f.style.background=cols[i%cols.length];
     f.style.left='50%'; f.style.top='38%';
     stage.appendChild(f);
@@ -132,33 +165,214 @@ function fireworks(){
   }
   beep(880,.25); setTimeout(function(){beep(1174,.3)},180);
 }
-function startGame9(){
+function showPraise(){
+  document.getElementById('praiseText').textContent = 'Bé đã đếm đến ' + target + ' rồi!';
+  speak('Giỏi quá! Bé đã đếm đến ' + target + ' rồi!');
+  setTimeout(function(){ document.getElementById('praise').classList.remove('hidden'); }, 900);
+}
+// ---- intro bay ngang chung: khinh khi cau / rong / may bay giay / chim bo cau ----
+function flyIntro(img, num, kind, dur, cb){
+  var fl = document.getElementById('flyer');
+  document.getElementById('flyerImg').src = img;
+  document.getElementById('flyerBadge').textContent = num;
+  fl.className = kind;
+  fl.classList.remove('hidden');
+  fl.style.transition='none'; fl.style.left='0px'; fl.style.opacity='0';
+  requestAnimationFrame(function(){
+    fl.style.transition='left '+dur+'s linear, opacity .5s ease';
+    fl.style.left='calc(100% - 170px)'; fl.style.opacity='1';
+    speak('Số ' + VI[num-1].toLowerCase());
+    setTimeout(function(){ fl.style.opacity='0'; }, (dur*1000)-400);
+    setTimeout(function(){ fl.classList.add('hidden'); cb(); }, (dur*1000)+100);
+  });
+}
+// ---- bat dau game chung ----
+var BG = {1:'images/game1-bg.webp', 2:'images/game2-bg.webp', 3:'images/game3-bg.webp', 9:'images/game9-bg-clean.webp'};
+var TARGET = {1:1, 2:2, 3:3, 9:9};
+function startGame(n){
+  currentGame = n; target = TARGET[n];
   document.getElementById('home').classList.add('hidden');
   document.getElementById('game').classList.remove('hidden');
   document.getElementById('praise').classList.add('hidden');
-  count=0; updateCounter(); busy=false; started=true;
-  var bal=document.getElementById('balloonIntro');
-  bal.classList.remove('hidden');
-  bal.style.transition='none'; bal.style.left='0px'; bal.style.opacity='0';
-  requestAnimationFrame(function(){
-    bal.style.transition='left 5s linear, opacity .5s ease'; bal.style.left='calc(100% - 150px)'; bal.style.opacity='1';
-    speak('Số chín');
-    setTimeout(function(){ bal.style.opacity='0'; }, 4600);
-    setTimeout(function(){ bal.classList.add('hidden'); nextAnimal(0); }, 5100);
+  clearStage();
+  stage.style.backgroundImage = "url('" + BG[n] + "')";
+  count = 0; buildDots(target); updateCounter(); busy=false; started=true;
+  if (n === 1) flyIntro('images/fly-dragon.webp', 1, 'fly', 4.5, setupGame1);
+  else if (n === 2) flyIntro('images/fly-plane.webp', 2, 'fly', 4.5, setupGame2);
+  else if (n === 3) flyIntro('images/fly-dove.webp', 3, 'fly', 4.5, setupGame3);
+  else flyIntro('images/animals/balloon.webp', 9, 'balloon', 5, function(){ nextAnimal(0); });
+}
+// ================= TRO 1: trung rong no =================
+function setupGame1(){
+  var egg = document.createElement('div');
+  egg.className = 'egg gel'; egg.innerHTML = '<img src="images/game1-egg.webp" alt="Quả trứng">';
+  stage.appendChild(egg);
+  egg.onclick = function(){
+    if (busy) return; busy = true;
+    beep(420,.15);
+    egg.classList.add('shake');
+    setTimeout(function(){
+      egg.remove();
+      var dr = document.createElement('div');
+      dr.className = 'dragon gel pop'; dr.innerHTML = '<img src="images/game1-dragon.webp" alt="Rồng con">';
+      stage.appendChild(dr);
+      count = 1; updateCounter(); beep(880,.2); speak('Một');
+      setTimeout(fireworks, 700);
+      setTimeout(showPraise, 1500);
+    }, 950);
+  };
+}
+// ================= TRO 2: khi tuoi hoa =================
+function setupGame2(){
+  var mk = document.createElement('div');
+  mk.className = 'monkey gel bob'; mk.innerHTML = '<img src="images/game2-monkey.webp" alt="Khỉ con">';
+  stage.appendChild(mk);
+  var flowers = [
+    {img:'images/game2-flower1.webp', left:'30%'},
+    {img:'images/game2-flower2.webp', left:'69%'}
+  ];
+  flowers.forEach(function(f, idx){
+    var el = document.createElement('div');
+    el.className = 'flower gel bud'; el.style.left = f.left;
+    el.innerHTML = '<img src="' + f.img + '" alt="Bông hoa">';
+    stage.appendChild(el);
+    el.onclick = function(){
+      if (busy || el.classList.contains('bloom')) return;
+      busy = true;
+      var r = stage.getBoundingClientRect();
+      var fr = el.getBoundingClientRect();
+      var fx = fr.left - r.left + fr.width/2, fy = fr.top - r.top;
+      var mx = r.width/2, my = r.height*0.30;
+      mk.classList.add(fx < mx ? 'tiltL' : 'tiltR');
+      // giot nuoc roi tu binh tuoi xuong hoa
+      for (var i=0;i<6;i++){
+        (function(i){
+          var d = document.createElement('div'); d.className='drop gel';
+          d.style.left = (mx + (Math.random()*30-15)) + 'px'; d.style.top = my + 'px';
+          stage.appendChild(d);
+          d.animate([
+            {transform:'translate(0,0)', opacity:1},
+            {transform:'translate(' + (fx-mx) + 'px,' + (fy-my) + 'px)', opacity:.9}
+          ], {duration:550 + i*70, easing:'ease-in'}).onfinish = function(){ d.remove(); };
+        })(i);
+      }
+      setTimeout(function(){
+        mk.classList.remove('tiltL'); mk.classList.remove('tiltR');
+        el.classList.remove('bud'); el.classList.add('bloom');
+        count++; updateCounter(); beep(880,.2); speak(VI[count-1]);
+        busy = false;
+        if (count >= 2){ setTimeout(fireworks, 700); setTimeout(showPraise, 1500); }
+      }, 900);
+    };
   });
 }
+// ================= TRO 3: keo cho vao chuong theo co =================
+var HOUSES = [
+  {size:'big',    x:14.6, y:61,   bottom:26, w:22, dog:'game3-dog1', name:'chó to'},
+  {size:'medium', x:48.8, y:64,   bottom:25, w:16, dog:'game3-dog2', name:'chó vừa'},
+  {size:'small',  x:78.1, y:62.5, bottom:26, w:12, dog:'game3-dog3', name:'chó bé'}
+];
+var START_SLOTS = [12, 44, 76]; // vi tri bat dau duoi san (tam %)
+function setupGame3(){
+  // xao thu tu cho de be phai nhin co ma ghep
+  var order = [0,1,2];
+  for (var i=order.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=order[i]; order[i]=order[j]; order[j]=t; }
+  HOUSES.forEach(function(h, k){
+    var idx = order[k];
+    var el = document.createElement('div');
+    el.className = 'dog gel';
+    el.style.width = HOUSES[idx].w + 'vw';
+    el.style.left = (START_SLOTS[k] - HOUSES[idx].w/2) + '%';
+    el.style.bottom = '3%';
+    el.innerHTML = '<img src="images/' + HOUSES[idx].dog + '.webp" alt="' + HOUSES[idx].name + '">';
+    el.dataset.house = idx;
+    el.dataset.startLeft = el.style.left;
+    el.dataset.startBottom = el.style.bottom;
+    stage.appendChild(el);
+    makeDraggable(el);
+  });
+}
+function makeDraggable(el){
+  var sx=0, sy=0, ox=0, oy=0, dragging=false, placed=false;
+  el.addEventListener('pointerdown', function(e){
+    if (placed || busy) return;
+    dragging = true; el.classList.add('dragging');
+    var r = stage.getBoundingClientRect(), er = el.getBoundingClientRect();
+    sx = e.clientX; sy = e.clientY;
+    ox = er.left - r.left; oy = er.top - r.top;
+    // chuyen sang toa do px de keo
+    el.style.left = ox + 'px'; el.style.top = oy + 'px'; el.style.bottom = 'auto';
+    el.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+  el.addEventListener('pointermove', function(e){
+    if (!dragging) return;
+    var r = stage.getBoundingClientRect();
+    var nx = ox + (e.clientX - sx), ny = oy + (e.clientY - sy);
+    nx = Math.max(-20, Math.min(r.width - el.offsetWidth + 20, nx));
+    ny = Math.max(60, Math.min(r.height - el.offsetHeight + 10, ny));
+    el.style.left = nx + 'px'; el.style.top = ny + 'px';
+  });
+  el.addEventListener('pointerup', function(e){
+    if (!dragging) return;
+    dragging = false; el.classList.remove('dragging');
+    var r = stage.getBoundingClientRect();
+    var er = el.getBoundingClientRect();
+    var cx = er.left - r.left + er.width/2, cy = er.top - r.top + er.height/2;
+    var want = HOUSES[parseInt(el.dataset.house, 10)];
+    var hx = want.x/100 * r.width, hy = want.y/100 * r.height;
+    var dist = Math.hypot(cx - hx, cy - hy);
+    var near = null, nearDist = 1e9;
+    HOUSES.forEach(function(h){
+      var d = Math.hypot(cx - h.x/100*r.width, cy - h.y/100*r.height);
+      if (d < nearDist){ nearDist = d; near = h; }
+    });
+    if (dist < r.width*0.12){
+      // keo dung chuong: ngoi vao, an, dem len
+      placed = true;
+      el.style.transition = 'left .35s ease, top .35s ease';
+      el.style.left = (want.x - want.w/2) + '%';
+      el.style.top = 'auto'; el.style.bottom = want.bottom + '%';
+      setTimeout(function(){ el.style.transition=''; }, 400);
+      el.classList.add('eating');
+      count++; updateCounter(); beep(880,.2); speak(VI[count-1]);
+      if (count >= 3){ setTimeout(fireworks, 800); setTimeout(showPraise, 1600); }
+    } else if (near && nearDist < r.width*0.12){
+      // keo sai chuong: lac dau roi quay ve
+      el.classList.add('wrong');
+      setTimeout(function(){
+        el.classList.remove('wrong');
+        el.style.transition = 'left .4s ease, top .4s ease, bottom .4s ease';
+        el.style.left = el.dataset.startLeft; el.style.top = 'auto'; el.style.bottom = el.dataset.startBottom;
+        setTimeout(function(){ el.style.transition=''; }, 450);
+      }, 850);
+    } else {
+      // tha giua chung: quay ve cho cu
+      el.style.transition = 'left .4s ease, top .4s ease, bottom .4s ease';
+      el.style.left = el.dataset.startLeft; el.style.top = 'auto'; el.style.bottom = el.dataset.startBottom;
+      setTimeout(function(){ el.style.transition=''; }, 450);
+    }
+  });
+}
+// ================= TRO 9: thu nhay qua vach da =================
+function animalImg(kind){ return '<img src="images/animals/' + kind + '.png" alt="">'; }
+var ANIMALS = [
+  {k:'cuu', name:'cừu'}, {k:'kylan', name:'kỳ lân'}, {k:'soi', name:'sói'},
+  {k:'ho', name:'hổ'}, {k:'cao', name:'cáo'}, {k:'tho', name:'thỏ'},
+  {k:'huou', name:'hươu'}, {k:'gautruc', name:'gấu trúc'}, {k:'sutu', name:'sư tử'}
+];
 function nextAnimal(idx){
-  if(idx>=9){ fireworks(); speak('Giỏi quá! Bé đã đếm đến 9 rồi!'); setTimeout(function(){ document.getElementById('praise').classList.remove('hidden'); }, 900); return; }
+  if(idx>=9){ fireworks(); setTimeout(showPraise, 900); return; }
   var a=ANIMALS[idx];
   var el=document.createElement('div');
-  el.className='animal walking'; el.innerHTML=animalImg(a.k);
+  el.className='animal gel walking'; el.innerHTML=animalImg(a.k);
   el.style.bottom='22%'; el.style.left='-32%';
   stage.appendChild(el); current=el; busy=false;
   // đi bộ ra mép vách trái (giữ nguyên kích thước)
-  var x=-32, target=16;
+  var x=-32, targetX=16;
   var step=function(){
     x+=0.7; el.style.left=x+'%';
-    if(x<target){ requestAnimationFrame(step); }
+    if(x<targetX){ requestAnimationFrame(step); }
     else { el.classList.remove('walking'); el.classList.add('waiting'); }
   };
   requestAnimationFrame(step);
