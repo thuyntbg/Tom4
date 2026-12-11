@@ -59,6 +59,16 @@ body{touch-action:manipulation}
 #flyer.fly-dragon .badge{left:57%;top:65%;width:52px;height:52px;font-size:32px;transform:translate(-50%,-50%)}
 /* chim bo cau da kep san so 3 to trong hinh, khong can huy hieu rieng */
 #flyer.fly-dove .badge{display:none}
+#flyer.fly-butterfly{width:46vh;top:12%}
+#flyer.fly-kite{width:42vh;top:8%}
+#flyer.fly-stork{width:48vh;top:10%}
+#flyer.fly-parrot{width:48vh;top:12%}
+#flyer.fly-owl{width:44vh;top:12%}
+#flyer.fly-butterfly .badge{left:50%;top:55%;width:52px;height:52px;font-size:32px;transform:translate(-50%,-50%)}
+#flyer.fly-kite .badge{left:40%;top:45%;width:52px;height:52px;font-size:32px;transform:translate(-50%,-50%)}
+#flyer.fly-stork .badge{left:45%;top:55%;width:52px;height:52px;font-size:32px;transform:translate(-50%,-50%)}
+#flyer.fly-parrot .badge{left:45%;top:55%;width:52px;height:52px;font-size:32px;transform:translate(-50%,-50%)}
+#flyer.fly-owl .badge{left:50%;top:62%;width:52px;height:52px;font-size:32px;transform:translate(-50%,-50%)}
 /* animal tro 9 */
 .animal{position:absolute;width:clamp(150px,22vw,250px);z-index:10;cursor:pointer;will-change:transform,left,bottom;transition:none}
 .animal img{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.2))}
@@ -116,6 +126,8 @@ body{touch-action:manipulation}
 @keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
 .item.shake img{animation:shake .4s ease-in-out 2}
 .item.popin img{animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+.item.hint img{animation:hintpulse .9s ease-in-out infinite;filter:drop-shadow(0 0 16px #ffd600)}
+@keyframes hintpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
 .actor.nope img{animation:nope .5s ease-in-out}
 @keyframes nope{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
 .bubble{position:absolute;left:56%;bottom:76%;width:17vh;height:17vh;background:#fff;border-radius:50%;z-index:13;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,.25);border:4px solid #ffd1e8}
@@ -168,6 +180,7 @@ body{touch-action:manipulation}
     <div id="topbar">
       <button class="iconbtn" id="btnHome" aria-label="Về trang chính">🏠</button>
       <div class="volctl" id="volGame"><button class="volbtn" data-d="-1" aria-label="Giảm âm lượng">−</button><div class="volbars"><i></i><i></i><i></i><i></i></div><button class="volbtn" data-d="1" aria-label="Tăng âm lượng">+</button></div>
+      <button class="iconbtn green" id="btnSkip" aria-label="Qua bài khác">⏭</button>
       <div id="counter">Đếm: <b>0 / 9</b><div id="dots"></div></div>
     </div>
     <div id="flyer" class="hidden"><img id="flyerImg" src="" alt=""><span id="flyerBadge" class="badge">9</span></div>
@@ -492,7 +505,7 @@ function changeVol(d){
     masterGain.gain.setTargetAtTime(VOL_GAINS[volLevel], actx.currentTime, 0.05);
   }
   if (!soundOn){ stopMusic(); stopWaterSound(); }
-  else if (!musicPlaying) startMusic(document.getElementById('home').classList.contains('hidden') ? 0.48 : 0.95);
+  else if (!musicPlaying && !document.getElementById('home').classList.contains('hidden')) startMusic(0.95);
   if (soundOn) ding();
 }
 document.querySelectorAll('.volbtn').forEach(function(b){
@@ -513,7 +526,7 @@ syncVolBars();
 var dotsEl = document.getElementById('dots');
 function buildDots(n){ dotsEl.innerHTML=''; for (var i=0;i<n;i++){ var d=document.createElement('span'); d.className='dot'; dotsEl.appendChild(d); } }
 function updateCounter(){ document.querySelector('#counter b').textContent = count + ' / ' + target; var ds=dotsEl.children; for(var i=0;i<target;i++) ds[i].classList.toggle('on', i<count); }
-function clearStage(){ var els=stage.querySelectorAll('.gel'); for(var i=0;i<els.length;i++) els[i].remove(); current=null; busy=false; }
+function clearStage(){ clearHintTimer(); var els=stage.querySelectorAll('.gel'); for(var i=0;i<els.length;i++) els[i].remove(); current=null; busy=false; }
 function goHome(){ clearPraiseTimer(); stopWaterSound(); document.getElementById('game').classList.add('hidden'); document.getElementById('home').classList.remove('hidden'); document.getElementById('praise').classList.add('hidden'); document.getElementById('flyer').classList.add('hidden'); clearStage(); started=false; startMusic(0.95); }
 document.getElementById('btnHome').onclick = goHome;
 document.getElementById('btnHome2').onclick = goHome;
@@ -576,6 +589,7 @@ function showPraise(){
   }, 700);
 }
 var NEXT = {1:2, 2:3, 3:4, 4:5, 5:6, 6:7, 7:8, 8:9, 9:1};
+document.getElementById('btnSkip').onclick = function(){ startGame(NEXT[currentGame]); };
 // ---- intro bay ngang chung: khinh khi cau / rong / may bay giay / chim bo cau ----
 function flyIntro(img, num, kind, dur, cb){
   var fl = document.getElementById('flyer');
@@ -590,7 +604,7 @@ function flyIntro(img, num, kind, dur, cb){
     fl.style.left=endLeft+'px'; fl.style.opacity='1';
     speak('Số ' + VI[num-1].toLowerCase());
     setTimeout(function(){ fl.style.opacity='0'; }, (dur*1000)-400);
-    setTimeout(function(){ fl.classList.add('hidden'); cb(); }, (dur*1000)+100);
+    setTimeout(function(){ fl.classList.add('hidden'); stopMusic(); cb(); }, (dur*1000)+100);
   });
 }
 // ---- bat dau game chung ----
@@ -598,23 +612,23 @@ var BG = {1:'images/game1-bg.webp', 2:'images/game2-bg.webp', 3:'images/game3-bg
 var TARGET = {1:1, 2:2, 3:3, 4:4, 5:5, 6:6, 7:7, 8:8, 9:9};
 function startGame(n){
   clearPraiseTimer(); stopWaterSound();
-  entryJingle(); startMusic(0.48);
+  entryJingle(); startMusic(0.7);
   currentGame = n; target = TARGET[n];
   document.getElementById('home').classList.add('hidden');
   document.getElementById('game').classList.remove('hidden');
   document.getElementById('praise').classList.add('hidden');
-  clearStage();
+  clearStage(); hintFilter=null; clearHintTimer();
   stage.style.backgroundImage = "url('" + BG[n] + "')";
   count = 0; buildDots(target); updateCounter(); busy=false; started=true;
-  if (n === 1) flyIntro('images/fly-dragon.webp', 1, 'fly-dragon', 4.5, setupGame1);
-  else if (n === 2) flyIntro('images/fly-plane.webp', 2, 'fly-plane', 4.5, setupGame2);
-  else if (n === 3) flyIntro('images/fly-dove.webp', 3, 'fly-dove', 4.5, setupGame3);
-  else if (n === 4) flyIntro('images/animals/balloon.webp', 4, 'balloon', 4.5, setupGame4);
-  else if (n === 5) flyIntro('images/animals/balloon.webp', 5, 'balloon', 4.5, setupGame5);
-  else if (n === 6) flyIntro('images/animals/balloon.webp', 6, 'balloon', 4.5, setupGame6);
-  else if (n === 7) flyIntro('images/animals/balloon.webp', 7, 'balloon', 4.5, setupGame7);
-  else if (n === 8) flyIntro('images/animals/balloon.webp', 8, 'balloon', 4.5, setupGame8);
-  else flyIntro('images/animals/balloon.webp', 9, 'balloon', 5, function(){ nextAnimal(0); });
+  if (n === 1) flyIntro('images/fly-dragon.webp', 1, 'fly-dragon', 3.5, setupGame1);
+  else if (n === 2) flyIntro('images/fly-plane.webp', 2, 'fly-plane', 3.5, setupGame2);
+  else if (n === 3) flyIntro('images/fly-dove.webp', 3, 'fly-dove', 3.5, setupGame3);
+  else if (n === 4) flyIntro('images/fly-butterfly.webp', 4, 'fly-butterfly', 3.5, function(){ setupGame4(); armHint(); });
+  else if (n === 5) flyIntro('images/fly-kite.webp', 5, 'fly-kite', 3.5, function(){ setupGame5(); armHint(); });
+  else if (n === 6) flyIntro('images/fly-stork.webp', 6, 'fly-stork', 3.5, function(){ setupGame6(); armHint(); });
+  else if (n === 7) flyIntro('images/fly-parrot.webp', 7, 'fly-parrot', 3.5, function(){ setupGame7(); armHint(); });
+  else if (n === 8) flyIntro('images/fly-owl.webp', 8, 'fly-owl', 3.5, function(){ setupGame8(); armHint(); });
+  else flyIntro('images/animals/balloon.webp', 9, 'balloon', 4, function(){ nextAnimal(0); });
 }
 // ================= TRO 1: trung rong no =================
 function setupGame1(){
@@ -900,9 +914,31 @@ function addItem(img, left, bottom, widthVw, anim, delay){
   stage.appendChild(el);
   return el;
 }
+var hintTimer=null, hintFilter=null;
+function clearHintTimer(){ if (hintTimer){ clearTimeout(hintTimer); hintTimer=null; } }
+function clearHintVisual(){
+  stage.querySelectorAll('.item.hint').forEach(function(el){ el.classList.remove('hint'); });
+}
+function showHint(){
+  if (!started || count>=target) return;
+  stage.querySelectorAll('.item').forEach(function(el){
+    if (!el.dataset.done && (!hintFilter || hintFilter(el))) el.classList.add('hint');
+  });
+}
+function armHint(){
+  clearHintTimer();
+  if (currentGame<4 || currentGame>8) return;
+  hintTimer=setTimeout(showHint, 7000);
+}
+stage.addEventListener('pointerdown', function(){
+  clearHintVisual();
+  if (started && count<target) armHint();
+});
 function countUp(){
   count++; updateCounter(); ding(); speak(VI[count-1]);
-  if (count>=target){ setTimeout(fireworks,700); setTimeout(showPraise,1500); }
+  clearHintVisual();
+  if (count>=target){ clearHintTimer(); setTimeout(fireworks,700); setTimeout(showPraise,1500); }
+  else armHint();
 }
 function burstAt(cx, cy, n){
   var cols=['#ff5252','#ffd740','#69f0ae','#40c4ff','#ff4081','#b388ff','#ff9e40'];
@@ -1027,19 +1063,23 @@ function setupGame8(){
   bubble.innerHTML='<img alt="">';
   stage.appendChild(bubble);
   var wants=shuffle([0,0,1,1,2,2,3,3]);
-  var wi=0, want=wants[0];
+  var wi=0, want=wants[0], wrongs=0;
+  hintFilter=function(el){ return parseInt(el.dataset.type,10)===want; };
   function showWant(){
-    want=wants[wi];
+    want=wants[wi]; wrongs=0;
     bubble.querySelector('img').src='images/'+types[want];
     bubble.classList.remove('pop'); void bubble.offsetWidth; bubble.classList.add('pop');
   }
   function pickCake(c){
     if (c.dataset.done || busy) return;
     if (parseInt(c.dataset.type,10) !== want){
+      wrongs++;
       c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake');
       monster.classList.remove('nope'); void monster.offsetWidth; monster.classList.add('nope');
       wrongSound();
       bubble.classList.remove('pop'); void bubble.offsetWidth; bubble.classList.add('pop');
+      if (wrongs===2) speak('Bé chạm bánh giống hình trên đầu bạn quái vật nhé!');
+      if (wrongs>=3) showHint();
       return;
     }
     busy=true;
