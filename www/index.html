@@ -1766,7 +1766,7 @@ function setupGame18(){
     raf=requestAnimationFrame(tick);
   }
   function down(e){
-    if (!cur || holding) return;
+    if (sess!==session || !cur || holding) return;
     holding=true; lastT=performance.now();
     sipSound();
     raf=requestAnimationFrame(tick);
